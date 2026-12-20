@@ -13,7 +13,15 @@ function signal(value) {
   light.dataset.state = value || "";
   light.setAttribute("aria-label",labels[value] || "");
 }
-const slots = ["earlier", "previous", "current", "next", "later"];
+// The most blocks on screen. Default 3 (previous, current, next). Open
+// /tv?blocks=2 for current and next only, or ?blocks=5 for the earlier
+// five-block layout. Fewer blocks gives larger print on a squarer screen.
+const layouts = {
+  2: ["current", "next"],
+  3: ["previous", "current", "next"],
+  5: ["earlier", "previous", "current", "next", "later"],
+};
+const slots = layouts[new URLSearchParams(location.search).get("blocks")] || layouts[3];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const edgeTravel = 24;
 let animations = [];
@@ -39,7 +47,7 @@ function cancelMotion() {
 reducedMotion.addEventListener("change", cancelMotion);
 window.addEventListener("resize", () => {
   cancelMotion();
-  if (displayed) fitBook(displayed);
+  if (displayed) render(displayed, false);
 });
 
 function moveDirection(state) {
@@ -68,14 +76,42 @@ function enter(step) {
   return verse;
 }
 
+// Print size stays the same for every passage. It is the size at which the
+// chosen number of usual two-line passages fill the screen, and never wider
+// than the screen. A long passage (छंद, श्लोक: four printed lines) keeps that
+// size; the blocks that no longer fit are left out for as long as it is on
+// screen: the outer ones first, then previous, then next. Only a passage too
+// tall for the screen on its own is shrunk, and then only that one.
+const TYPICAL = 0.122;  // height / width of a usual two-line passage in the book
+const priority = ["current", "next", "previous", "later", "earlier"];
+const inside = { later: "next", earlier: "previous" };
+
+function proportion(step) {
+  const parts = step?.fragments || [];
+  return parts.length ? parts.reduce((total, part) => total + part.height / part.width, 0) : TYPICAL;
+}
+
 function fitBook(state) {
-  // Use one width for every block so the PDF's punctuation columns stay aligned.
   const frame = getComputedStyle(stage);
-  const budget = stage.clientHeight - parseFloat(frame.paddingTop) - parseFloat(frame.paddingBottom)
-    - (slots.length - 1) * parseFloat(frame.rowGap) - 2;
-  const proportion = slots.reduce((sum, slot) =>
-    sum + (state[slot]?.fragments || []).reduce((total, part) => total + part.height / part.width, 0), 0);
-  stage.style.setProperty("--book-width", `${Math.max(0, budget / (proportion || 1))}px`);
+  const tracks = frame.gridTemplateRows.split(" ").length;
+  const room = stage.clientHeight - parseFloat(frame.paddingTop) - parseFloat(frame.paddingBottom)
+    - (tracks - 1) * parseFloat(frame.rowGap) - 2;
+  const across = stage.clientWidth - parseFloat(frame.paddingLeft) - parseFloat(frame.paddingRight);
+  let width = Math.max(0, Math.min(across, room / (TYPICAL * slots.length)));
+  const chosen = new Set();
+  let used = 0;
+  for (const slot of priority) {
+    const step = state[slot];
+    if (!step || !slots.includes(slot)) continue;
+    if (inside[slot] && !chosen.has(inside[slot])) continue;
+    const height = proportion(step) * width;
+    if (slot !== "current" && used + height > room) continue;
+    chosen.add(slot);
+    used += height;
+  }
+  if (used > room) width = Math.max(0, room / proportion(state.current));
+  stage.style.setProperty("--book-width", `${width}px`);
+  return slots.filter(slot => chosen.has(slot));
 }
 
 function edgeOffset(rect, direction) {
@@ -109,8 +145,8 @@ function transition(nextReadings, positions, direction) {
   }
 }
 
-function render(state) {
-  const motion = displayed && !interrupted && !reducedMotion.matches;
+function render(state, animated = true) {
+  const motion = animated && displayed && !interrupted && !reducedMotion.matches;
   const positions = new Map();
   if (motion) {
     // Measure the on-screen position, including any unfinished movement.
@@ -126,9 +162,9 @@ function render(state) {
     doha.textContent = state.upcoming_doha ? `आगामी दोहा ${state.upcoming_doha}` : "";
   }
   location.hidden = false;
-  fitBook(state);
+  const visible = fitBook(state);
   const nextReadings = new Map();
-  for (const slot of slots) {
+  for (const slot of visible) {
     const step = state[slot];
     if (!step) continue;
     const verse = readings.get(step.step_id) ?? enter(step);

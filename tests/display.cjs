@@ -268,7 +268,7 @@ async function test() {
           const blocks = Array.from(document.querySelectorAll(".tv-verse:not(.departing)"));
           const rects = blocks.map(v=>v.getBoundingClientRect());
           const widths = blocks.flatMap(v=>Array.from(v.children,c=>c.getBoundingClientRect().width));
-          return blocks.length===5 && Math.min(...widths)>0 && Math.max(...widths)-Math.min(...widths)<1 &&
+          return blocks.length===3 && Math.min(...widths)>0 && Math.max(...widths)-Math.min(...widths)<1 &&
             rects.every((r,i)=>r.bottom <= innerHeight && r.top >= (i?rects[i-1].bottom:0));
         }));
       }

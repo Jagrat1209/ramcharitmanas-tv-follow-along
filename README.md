@@ -54,7 +54,7 @@ If your phone browser cannot keep the paired session, open the displayed link di
 
 ## Reading and recovery
 
-- Each move advances one bold block as printed. The TV shows up to five blocks. High-resolution verse images keep the printed spacing, दंड, numbers and suffixes in their original positions.
+- Each move advances one bold block as printed. The TV shows up to three blocks (previous, current, next) at one constant print size. A long छंद or श्लोक keeps that size; the previous block is left out while it is on screen. Open `/tv?blocks=2` for current and next only, or `/tv?blocks=5` for the older five-block view. High-resolution verse images keep the printed spacing, दंड, numbers and suffixes in their original positions.
 - The TV shows the kāṇḍ at the top left and the doha at the top right. Between dohas, the right label shows the upcoming doha. The seven kāṇḍs and their numbered dohas and sorathas are indexed by the edition's printed labels.
 
 The TV holds its last passage when the connection drops. The laptop shows the connection status. To restart, press **Ctrl+C** in the console or close it, then run the same launcher. The app resumes the saved block. Close or reopen the display as needed.

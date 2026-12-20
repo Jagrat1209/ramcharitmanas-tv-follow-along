@@ -32,6 +32,7 @@ With the charger plugged in, double-click **Prepare PC for Paath.cmd**. Every li
 
 ## 5. Check
 - TV top-left shows the काण्ड, top-right the दोहा number (or आगामी दोहा).
+- The TV now shows **3 blocks** (previous, current, next) instead of 5. The print stays the same size on every passage. When a long छंद / श्लोक comes, the print does **not** shrink: the previous block is hidden until it passes. Want only 2? Add `?blocks=2` to the end of the TV address (for example `http://127.0.0.1:8765/tv?blocks=2`) and press Enter. The old 5-block view: `?blocks=5`.
 - A thin saffron bar along the bottom of the TV shows progress through the whole book.
 - **Audio controls** → select the microphone → **Test input** → choose **IndicWav2Vec · Hindi**, **Balanced**, **Predictive fallback on** → **Start Suggest** or **Start Auto**.
 - While singing, the current passage colours in word by word: gold on चौपाई, cream on दोहा.
