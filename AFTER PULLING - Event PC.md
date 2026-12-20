@@ -36,6 +36,8 @@ With the charger plugged in, double-click **Prepare PC for Paath.cmd**. Every li
 - A thin saffron bar along the bottom of the TV shows progress through the whole book.
 - **Audio controls** → select the microphone → **Test input** → choose **IndicWav2Vec · Hindi**, **Balanced**, **Predictive fallback on** → **Start Suggest** or **Start Auto**.
 - While singing, the current passage colours in word by word: gold on चौपाई, cream on दोहा.
+- If the mic misses words, the colour no longer sticks on one word: it keeps going at the singers' pace. At the end of a चौपाई it moves the TV on by itself (into the next चौपाई or दोहा), at most twice in a row without hearing a word. Keep **Predictive fallback on** for this.
+- After a दोहा / छंद, the extra lines that are not in the book do **not** move the TV. It moves when the next चौपाई's words are heard. If it waits too long, press **→**.
 - If the highlight distracts or looks wrong, untick **Highlight sung words on TV**. Moves are not affected.
 - Keep someone on the arrow keys. A repeated line can make Auto move early: press **←**.
 

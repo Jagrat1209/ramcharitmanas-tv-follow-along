@@ -18,7 +18,11 @@ SLOWEST_PACE = 1 / 60
 FASTEST_PACE = 1 / 3
 PACE_WINDOW = 8.0      # seconds of recent progress used to measure pace
 PACE_MIN_SPAN = 1.2    # need at least this much time between samples
-HOLD_AFTER = 6.0       # run ahead at most this many seconds of singing past the last located word
+HOLD_AFTER = 45.0      # run ahead for up to this many seconds of singing past the last located word
+DEFAULT_PACE = 1 / 14  # before any pace is learned: a usual चौपाई takes about 14 s
+STALE = 0.005          # a located point this close to the previous one is the same word again
+CLOSE = 0.04           # a point this far behind the running highlight is ordinary jitter
+BACK = 0.15            # a point this far behind is a repeated line, once confirmed
 
 
 def load_boxes(path):
@@ -63,8 +67,14 @@ class ReadingPace:
 
     Called under the recital lock. Pace carries across passages, since one
     चौपाई takes about as long as the next. Between located points the TV runs
-    ahead at this pace, but for at most HOLD_AFTER seconds of singing since the
-    last located point. Pauses stop the clock without using up that allowance.
+    ahead at this pace while singing goes on, so missed words never stop it.
+    Pauses stop the clock.
+
+    The tracker keeps reporting the last word it recognised until it finds a
+    newer one. Those repeats are ignored, so the highlight is never pulled
+    back to a word the singers have already passed. A point well behind the
+    highlight counts as a repeated line only when the next point confirms it
+    by moving forward from there.
     """
 
     def __init__(self):
@@ -80,33 +90,72 @@ class ReadingPace:
         self.heard = False
         self.paused = False
         self.samples = []
+        self.behind = None  # (at, fraction) of an unconfirmed jump back
         self.revision += 1
 
     def move_to(self, passage_id, now=None):
         if passage_id != self.passage_id:
             self.clear(passage_id, now)
 
+    def speed(self):
+        return self.pace or DEFAULT_PACE
+
     def ahead(self, now):
         """Seconds of running ahead available at `now`."""
-        if self.paused or not self.pace:
+        if self.paused:
             return 0.0
         return min(max(0.0, now - self.at), max(0.0, HOLD_AFTER - self.used))
 
     def projected(self, now):
-        return min(1.0, self.fraction + (self.pace or 0) * self.ahead(now))
+        return min(1.0, self.fraction + self.speed() * self.ahead(now))
+
+    def finished_for(self, now):
+        """Seconds of singing since the running highlight reached the end."""
+        if self.paused:
+            return 0.0
+        if self.fraction >= 1.0:
+            return max(0.0, now - self.at)
+        due = self.at + (1.0 - self.fraction) / self.speed()
+        if due - self.at > HOLD_AFTER - self.used:
+            return 0.0
+        return max(0.0, now - due)
+
+    def anchor(self, fraction, at):
+        self.fraction, self.at, self.used, self.heard, self.paused = fraction, at, 0.0, True, False
+        self.revision += 1
 
     def hear(self, fraction, at):
         """Record progress located by the tracker at audio time `at`."""
         if self.samples and at <= self.samples[-1][0]:
             return False
         fraction = min(1.0, max(0.0, fraction))
-        if self.samples and self.samples[-1][1] > fraction + 0.15:
+        if self.samples and abs(fraction - self.samples[-1][1]) <= STALE:
+            return False  # the same word again: nothing new, keep running
+        shown = self.projected(at)
+        if fraction < shown - BACK:
+            before, self.behind = self.behind, (at, fraction)
+            if not (before and at - before[0] <= 4.0 and before[1] + STALE < fraction < before[1] + BACK):
+                return False  # wait for the next point to confirm a repeat
             # Singers went back (a repeated line): measure pace afresh from here.
-            self.samples = []
+            self.behind = None
+            self.samples = [before, (at, fraction)]
+            self.anchor(fraction, at)
+            return True
+        self.behind = None
+        last = self.samples[-1][1] if self.samples else None
+        if last is not None and fraction < last:
+            return False  # an older word than one already located
         self.samples = [(t, f) for t, f in self.samples if at - t <= PACE_WINDOW] + [(at, fraction)]
         self.measure()
-        self.fraction, self.at, self.used, self.heard, self.paused = fraction, at, 0.0, True, False
-        self.revision += 1
+        if fraction >= shown - CLOSE:
+            self.anchor(fraction, at)
+        else:
+            # The highlight ran a little ahead of the singers: hold it where it
+            # is until they should have caught up, then go on at the new pace.
+            self.fraction, self.used, self.paused = shown, 0.0, False
+            self.at = at + (shown - fraction) / self.speed()
+            self.heard = True
+            self.revision += 1
         return True
 
     def pause(self, now=None):
@@ -115,7 +164,7 @@ class ReadingPace:
             return
         now = time.monotonic() if now is None else now
         ran = self.ahead(now)
-        self.fraction, self.used, self.at, self.paused = self.projected(now), self.used + ran, now, True
+        self.fraction, self.used, self.at, self.paused = self.projected(now), self.used + ran, max(now, self.at), True
         self.revision += 1
 
     def resume(self, now=None):
@@ -143,8 +192,8 @@ class ReadingPace:
         now = time.monotonic() if now is None else now
         return {
             "fraction": round(self.fraction, 4),
-            "age": round(max(0.0, now - self.at), 3),
-            "pace": round(self.pace, 4) if self.pace else None,
+            "age": round(now - self.at, 3),  # negative while waiting for the singers to catch up
+            "pace": round(self.speed(), 4),
             "hold_after": round(max(0.0, HOLD_AFTER - self.used), 3),
             "paused": self.paused,
             "heard": self.heard,

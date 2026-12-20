@@ -13,11 +13,15 @@ from datetime import datetime, timezone
 from alignment import EVENT_MODES
 from audio_input import AudioError, AudioWindow, QUIET_RMS, assess_window, is_quiet, new_stream, write_event
 from audio_input import break_audio, carry_rhythm, continuing_voice, publication_wait
-from audio_sync import HOP_SECONDS, MAX_RESULT_AGE, WINDOW_SECONDS
+from audio_sync import HOP_SECONDS, MAX_RESULT_AGE, WINDOW_SECONDS, Match
 from rehearsal_player import PracticeInput
 from mic_bank import MicBank
 from reply_cue import ReplyTracker
 from reading_track import ReadingPace
+
+# Pace fallback for Auto (see LiveSuggest.paced_end).
+PACED_GRACE = 1.5      # seconds of singing after the paced highlight reached the end
+MAX_PACED_MOVES = 2    # moves in a row on pace alone, before a recognised word is required
 
 
 def sounddevice():
@@ -173,6 +177,7 @@ class LiveSuggest:
         self.models = []
         # Progress and pace through the current passage, for the TV highlight.
         self.reading = ReadingPace()
+        self.paced_moves = 0    # Auto moves made on pace alone since words were last located
         self.on_change = None  # Recital wakes waiting TV pages through this.
         self.reset(current_id)
         self.status = "manual"
@@ -386,6 +391,11 @@ class LiveSuggest:
                 period = getattr(getattr(tracking,"timing",None),"period",None)
                 if period and turn_due is not None:
                     self.period = round(period,1)
+            if match is None and status == "listening":
+                match = self.paced_end(now)
+                if match:
+                    write_event(log, event="paced_highlight_end", session=session, at_s=now - origin,
+                                revision=revision, from_id=self.passage_id, moves=self.paced_moves)
             if match is None:
                 # Give the operator the remainder of the existing two-second
                 # validity window to tap a short-lived opening. Never re-arm Auto.
@@ -404,9 +414,17 @@ class LiveSuggest:
                     inference_ms=inference * 1000, revision=revision, **asdict(match),
                 )
             melody = match.cue.startswith("tune_")
-            estimated = melody or match.cue in ("estimated","reply_estimate","paced_end","timed_end","chaupai_end")
+            estimated = melody or match.cue in ("estimated","reply_estimate","paced_end","timed_end","chaupai_end",
+                                                "highlight_end")
             if self.auto and self.advance:
+                paced = match.cue == "highlight_end"
+                overshoot = self.reading.finished_for(now) * self.reading.speed() if paced else 0
                 if self.advance(match):
+                    self.paced_moves = self.paced_moves + 1 if paced else 0
+                    if paced:
+                        # The singers began this चौपाई a moment ago: start the highlight there.
+                        self.reading.fraction = min(0.3, overshoot)
+                        self.reading.at = now
                     self.recent = carry_rhythm(tracking,self.matcher,match.from_id,match.passage_id)
                     # set_position has reset all evidence for the old passage.
                     if estimated:
@@ -425,6 +443,32 @@ class LiveSuggest:
             if not estimated:
                 self.last_heard = now
 
+    def paced_end(self, now):
+        """Fallback when words go unrecognised: once the highlight, running at
+        the singers' pace, has reached the end of a चौपाई and singing has gone
+        on for PACED_GRACE seconds more, move to the next passage.
+
+        Into a चौपाई or a दोहा, which follows its चौपाई directly. Never from
+        a दोहा, छंद or any other passage: after those the singers add lines
+        that are not in the book, for an unknown time, so only recognised
+        words of the next line may move on. At most
+        MAX_PACED_MOVES in a row without a recognised word, so a wrong pace
+        can never run the TV far ahead. Caller holds the lock.
+        """
+        if (not self.timed_fallback or self.reading.pace is None or self.recovery
+                or self.paced_moves >= MAX_PACED_MOVES or self.reading.passage_id != self.passage_id
+                or self.reading.finished_for(now) < PACED_GRACE):
+            return None
+        index = self.matcher.indices.get(self.passage_id)
+        if index is None or index + 1 >= len(self.matcher.ids):
+            return None
+        here, following = self.matcher.steps[self.passage_id], self.matcher.steps[self.matcher.ids[index + 1]]
+        if (here["form"] != "चौपाई" or following["form"] not in ("चौपाई", "दोहा")
+                or here.get("kand") != following.get("kand")
+                or self.availability(self.passage_id) != "ready"):
+            return None
+        return Match(self.passage_id, self.matcher.ids[index + 1], 0, 0, None, "highlight_end")
+
     def note_reading(self, status, tracking):
         """Pass located progress, or a pause, to the TV highlight. Caller holds the lock."""
         before = self.reading.revision
@@ -434,10 +478,11 @@ class LiveSuggest:
                 fraction, located = tracking.progress / 100, tracking.progress_at   # चौपाई
             elif getattr(tracking, "reading_at", None) is not None:
                 fraction, located = tracking.reading_progress, tracking.reading_at  # दोहा
-        if status == "listening" and located is not None:
-            self.reading.hear(fraction, located)
-        elif status == "listening":
-            self.reading.resume()
+        if status == "listening":
+            if located is not None and self.reading.hear(fraction, located):
+                self.paced_moves = 0  # words were found in this passage
+            else:
+                self.reading.resume()
         elif status in ("quiet", "refrain", "interrupted", "slow", None):
             self.reading.pause()
         if self.reading.revision != before and self.on_change:

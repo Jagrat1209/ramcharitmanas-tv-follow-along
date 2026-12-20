@@ -184,7 +184,7 @@ def main():
                 shown, shown_id = 0.0, current
             want = reading["fraction"]
             if not reading["paused"] and reading["pace"]:
-                want += reading["pace"] * min(reading["age"], reading["hold_after"])
+                want += reading["pace"] * min(max(0.0, reading["age"]), reading["hold_after"])
             want = min(1.0, want)
             shown = want if want < shown - REPEAT else max(shown, want)
             displayed = shown
@@ -216,8 +216,20 @@ def main():
 
     aligned = [s for s in samples if s["tv"] == s["truth"] and s["t"] >= starts[0]]
     lit = [s for s in aligned if s["shown"] is not None]
-    errors = [s["shown"] - s["true_f"] for s in lit if not in_event(s["t"], ("repeat", "refrain"))]
+    errors = [s["shown"] - s["true_f"] for s in lit if not in_event(s["t"], ("repeat", "refrain", "extra"))]
     dropped = [s["shown"] - s["true_f"] for s in lit if in_event(s["t"], ("dropped",))]
+    garbled = [s["shown"] - s["true_f"] for s in lit if in_event(s["t"], ("garbled",))]
+    # Longest time the highlight stood still while the singers moved on.
+    stuck, still_since, last_shown = 0.0, None, None
+    for s in lit:
+        moving = s["true_f"] < 0.98
+        if last_shown is not None and s["shown"] <= last_shown + 1e-6 and moving and s["shown"] < s["true_f"]:
+            still_since = still_since if still_since is not None else s["t"]
+            stuck = max(stuck, s["t"] - still_since)
+        else:
+            still_since = None
+        last_shown = s["shown"]
+    extra_moves = [m for m in moves if m["by"] == "auto" and in_event(m["t"], ("extra", "refrain"))]
 
     def pct(values, test):
         return round(100 * sum(map(test, values)) / len(values), 1) if values else None
@@ -240,6 +252,9 @@ def main():
         "highlight_max_ahead": round(max(errors), 3) if errors else None,
         "highlight_max_behind": round(-min(errors), 3) if errors else None,
         "highlight_during_dropped_median_err": round(statistics.median(dropped), 3) if dropped else None,
+        "highlight_during_garbled_median_err": round(statistics.median(garbled), 3) if garbled else None,
+        "highlight_longest_stuck_s": round(stuck, 1),
+        "auto_moves_during_extra_lines": len(extra_moves),
         "transition_detail": transitions,
     }
     if args.out:

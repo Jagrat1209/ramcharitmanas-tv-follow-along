@@ -55,6 +55,11 @@ class Speaker:
         return np.interp(positions, np.arange(len(audio)), audio).astype("float32")
 
 
+# Lines sung between passages that are not in the book (none of them is a
+# known refrain or chant in alignment.py).
+EXTRA = ("प्रेम सहित सब मिलकर गाओ", "मन में धीरज धर के गाओ", "सब मिल गाओ प्रेम से गाओ")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("out", type=Path)
@@ -66,6 +71,13 @@ def main():
     parser.add_argument("--repeat", action="store_true", help="repeat the last line of passage 3")
     parser.add_argument("--refrain", action="store_true", help="sing मंगल भवन after each दोहा")
     parser.add_argument("--pause", action="store_true", help="4 s of silence before passage 6")
+    parser.add_argument("--garble", action="store_true",
+                        help="voice goes on but the words cannot be recognised: 3 s reversed in passages 2 and 6, "
+                             "and the whole second line of passage 4")
+    parser.add_argument("--garble-openings", action="store_true",
+                        help="the first 3 s of passages 3, 4 and 7 cannot be recognised (played backwards)")
+    parser.add_argument("--extra", action="store_true",
+                        help="after each दोहा, three lines that are not in the book, then the text resumes")
     parser.add_argument("--noise", type=float, help="add background noise at this SNR in dB")
     parser.add_argument("--seed", type=int, default=1)
     args = parser.parse_args()
@@ -108,6 +120,20 @@ def main():
                 truth["events"].append({"kind": "dropped", "passage_id": step["id"],
                                         "start_s": round(clock + cut / RATE, 3),
                                         "end_s": round(clock + cut / RATE + 1.5, 3)})
+            garble = None
+            if args.garble and number in (2, 6) and index == 0 and len(samples) > 4 * RATE:
+                garble = (len(samples) // 3, len(samples) // 3 + 3 * RATE)
+            elif args.garble and number == 4 and index == 1:
+                garble = (0, len(samples))
+            elif args.garble_openings and number in (3, 4, 7) and index == 0:
+                garble = (0, min(len(samples), 3 * RATE))
+            if garble:
+                # Singing goes on, but the words are unrecognisable: play them backwards.
+                a, b = garble
+                samples = samples.copy()
+                samples[a:b] = samples[a:b][::-1]
+                truth["events"].append({"kind": "garbled", "passage_id": step["id"],
+                                        "start_s": round(clock + a / RATE, 3), "end_s": round(clock + b / RATE, 3)})
             entry["lines"].append({"start_s": round(clock, 3), "end_s": round(clock + len(samples) / RATE, 3)})
             add(samples)
             silence(0.45)
@@ -124,6 +150,12 @@ def main():
                 add(speaker.say(spoken(line)))
                 silence(0.4)
             truth["events"].append({"kind": "refrain", "start_s": round(start, 3), "end_s": round(clock, 3)})
+        if args.extra and step["form"] == "दोहा" and number < len(chosen):
+            start = clock
+            for line in EXTRA:
+                add(speaker.say(line))
+                silence(0.4)
+            truth["events"].append({"kind": "extra", "start_s": round(start, 3), "end_s": round(clock, 3)})
         silence(0.35)
     silence(3)
 

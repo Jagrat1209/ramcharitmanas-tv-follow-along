@@ -20,8 +20,11 @@ On Windows use `.venv-audio\Scripts\python.exe` instead of `.venv-audio/bin/pyth
 
 `tts_take.py` makes a spoken recitation of consecutive चौपाई and दोहा with a Hindi
 text-to-speech voice, plus exact timings. It can add missed words (`--drop`), a repeated
-line (`--repeat`), मंगल भवन after each दोहा (`--refrain`), a 4 s pause (`--pause`) and
-background noise (`--noise SNR_dB`). Spoken text is much easier than a sung group
+line (`--repeat`), मंगल भवन after each दोहा (`--refrain`), a 4 s pause (`--pause`),
+voiced but unrecognisable words (`--garble`, `--garble-openings`: played backwards),
+three lines that are not in the book after each दोहा (`--extra`) and background noise
+(`--noise SNR_dB`). `live_check.py` reports, among others, the longest time the highlight
+stood still while the singers went on, and any Auto move during those extra lines. Spoken text is much easier than a sung group
 Paath, so it checks the pipeline and timing logic, not real-world recognition.
 
 Setup, in a separate environment so the app's pinned packages stay untouched:
