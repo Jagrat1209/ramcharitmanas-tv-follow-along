@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "reader": "Reader A",
+  "audio_sha256": "275da57c3537e596d9b3a4ccb53add81acbf5b5e476e86f5270d5cbd9eaeac2d",
+  "source": "estimated from offline CTC peaks",
+  "marks": [
+    {"at_s": 1.04, "passage_id": "baal-chaupai-p019-01", "phrases_s": [1.04, 6.00, 10.88, 15.36]},
+    {"at_s": 19.96, "passage_id": "baal-chaupai-p019-03", "phrases_s": [19.96, 24.28, 28.26, 32.14]},
+    {"at_s": 35.96, "passage_id": "baal-chaupai-p019-05", "phrases_s": [35.96, 40.02, 44.16, 48.18]},
+    {"at_s": 52.16, "passage_id": "baal-chaupai-p020-01", "phrases_s": [52.16, 56.12, 60.00, 64.48]},
+    {"at_s": 68.72, "passage_id": "baal-doha-01", "phrases_s": [68.72, 76.38]}
+  ],
+  "intervals": [
+    {"kind": "refrain", "start_s": 82.8, "end_s": 101.4813125, "mangal_s": 93.38}
+  ]
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehearsals · Ramcharitmanas V2</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/replay.css">
+  <script type="module" src="/replay.js"></script>
+</head>
+<body class="operator studio">
+  <header class="operator-header">
+    <div class="operator-header-inner">
+      <div><p class="book-name" lang="hi">श्रीरामचरितमानस</p><h1>Rehearsals</h1></div>
+      <div class="display-controls"><a class="button" href="/listen">First doha replay</a><a class="button" href="/">Live controls</a></div>
+    </div>
+  </header>
+  <main class="operator-main">
+    <div class="studio-intro">
+      <p>Mark a recording and test Hindi alignment on this laptop. The TV and saved recital position stay unchanged.</p>
+      <button id="first-doha" class="button" type="button" hidden>Load first doha with marks</button>
+    </div>
+    <section id="saved-panel" class="shelf" hidden>
+      <label for="saved">Saved takes</label>
+      <select id="saved"><option value="">Choose a saved take</option></select>
+      <button class="button" id="open-saved" disabled>Open</button>
+      <button class="button" id="new-take">New take</button>
+    </section>
+    <p id="launch-help" class="context" hidden>Marking and JSON export are available here. Open Launch V2.cmd and choose Rehearsals to use the local library, draft starts and timed tests.</p>
+    <details class="panel" id="comparison" hidden>
+      <summary>Compare readers and recordings</summary>
+      <div id="scoreboard"></div>
+      <p id="overlap" class="context"></p>
+      <div id="score-rows"></div>
+      <p class="context">Each recording counts once, using the newest marks and their latest test on this release. Test any corrected marks again. Repeat runs of the same take measure consistency.</p>
+      <button id="export-comparison" class="button" type="button">Save comparison JSON</button>
+    </details>
+    <p id="message" role="alert" hidden></p>
+    <section id="job" class="panel" hidden>
+      <div class="studio-row"><strong id="job-title"></strong><button class="button" id="cancel-job">Cancel test</button></div>
+      <progress id="job-progress" max="1" value="0"></progress>
+      <p id="job-detail"></p>
+    </section>
+    <div class="studio-grid">
+      <div class="left-column">
+        <section class="panel replay-panel">
+          <h2>Recording</h2>
+          <label for="recording" class="context">Choose audio or a clip with audio. WAV, MP3, M4A and MP4 work when supported by your browser.</label>
+          <input id="recording" type="file" accept="audio/*,video/mp4,.wav,.mp3,.m4a,.mp4,.ogg,.webm">
+          <p id="filename" class="context"></p>
+          <div class="setup">
+            <label>Reader<input id="reader" type="text" maxlength="90" placeholder="Reader name or label"></label>
+            <label id="split-label" hidden>Use for<select id="split"><option value="tuning">Tuning</option><option value="evaluation">Independent evaluation</option></select></label>
+          </div>
+          <p id="role-hint" class="context"></p>
+          <audio id="playback" controls preload="metadata"></audio>
+          <div id="timeline" hidden>
+            <canvas id="signal" tabindex="0" role="slider" aria-label="Recording position in seconds"
+              aria-valuemin="0" aria-valuenow="0" aria-describedby="wave-help"></canvas>
+            <div class="studio-row">
+              <output id="elapsed"></output>
+              <button class="button" type="button" id="zoom" aria-pressed="false">Zoom to 10 s</button>
+            </div>
+            <p class="context" id="wave-help">Click the waveform to seek. Use ← or → for 0.1 s, Space to play and M to mark.</p>
+            <p class="context" id="sound-check"></p>
+          </div>
+          <div class="studio-row">
+            <div class="audio-actions"><button id="back-3" class="button">−3 s</button><button id="forward-3" class="button">+3 s</button><select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></div>
+            <a id="download-audio" hidden>Save converted WAV</a>
+          </div>
+        </section>
+        <section class="panel replay-panel">
+          <h2>Follow the book</h2>
+          <input type="search" id="find-start" placeholder="Find a word or printed page · गुरु, 19, १९" aria-label="Find starting verse by word or page">
+          <div id="matches" hidden></div>
+          <label for="starting">Starting passage</label>
+          <select id="starting" lang="hi" disabled></select>
+          <div class="destination"><small>Mark this passage next</small><div id="mark-preview" lang="hi"></div></div>
+          <div class="audio-actions">
+            <button class="button primary" id="mark" type="button" aria-keyshortcuts="M" disabled>Mark passage start (M)</button>
+            <button class="button" id="undo" type="button" disabled>Undo last mark</button>
+          </div>
+          <p id="marker-status" role="status">Play the clip and tap M when each block begins.</p>
+          <div id="draft-panel" hidden>
+            <button class="button" id="draft" disabled>Estimate remaining starts</button>
+            <p class="context">After one tap, save this tuning clip locally and let the model suggest the next timestamps. Check each estimate by ear.</p>
+          </div>
+        </section>
+        <section class="panel replay-panel">
+          <h2>Pauses and refrains</h2>
+          <p class="context">For a repeat, mark its duration and keep the same passage.</p>
+          <div class="audio-actions">
+            <select id="interval-kind" aria-label="Interval type">
+              <option value="pause">Pause</option><option value="repeat">Repeat</option>
+              <option value="handover">Handover</option><option value="refrain">Post-दोहा refrain</option>
+            </select>
+            <button class="button" id="interval" disabled>Mark interval start</button>
+            <button class="button" id="cancel-interval" hidden>Cancel</button>
+          </div>
+          <ul id="intervals" class="marker-list"></ul>
+          <button class="button" id="undo-interval" disabled>Undo last interval</button>
+        </section>
+      </div>
+      <div class="right-column">
+        <section class="panel replay-panel">
+          <div class="studio-row"><h2>Passage starts</h2><span id="mark-count">0 marks</span></div>
+          <p class="context">Select a timestamp to listen from a second earlier. Adjust it with − or + in steps of 0.1 seconds.</p>
+          <ol id="marks"></ol>
+          <p id="no-marks">Your marks will appear here.</p>
+          <label id="confirm-label" hidden><input id="confirm" type="checkbox"> I independently marked all transitions and checked the pauses and repetitions.</label>
+          <div class="audio-actions">
+            <button class="button" id="export" disabled>Save marks JSON</button>
+            <button class="button" id="save" hidden disabled>Save on laptop</button>
+          </div>
+        </section>
+        <section id="test-panel" class="panel replay-panel" hidden>
+          <h2>Test the recognizer</h2>
+          <p class="context">This saves a local copy with your marks. The test takes about as long as the recording and runs silently. Only manually marked, independent takes can be used for evaluation.</p>
+          <button id="test" class="button primary" disabled>Run timed replay</button>
+          <div id="results" hidden>
+            <p id="report-label"></p>
+            <div id="metrics"></div>
+            <p id="report-notes"></p>
+            <div id="outcomes"></div>
+            <button class="button" id="download-results">Save results JSON</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

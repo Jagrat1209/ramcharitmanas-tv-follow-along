@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paath Recorder</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+  <div class="brand"><svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#11574f"/><path d="M8 21v3m5-9v14m6-20v26m6-22v18m6-14v10m5-7v4" stroke="#ffda97" stroke-width="3" stroke-linecap="round"/></svg>
+  <div><strong>Paath Recorder</strong><small>Local rehearsal studio</small></div></div>
+  <div class="actions"><button id="folder" class="text">Open folder</button><button id="library">Saved takes <b id="count">0</b></button></div>
+</div></header>
+<main class="wrap">
+  <div id="alert" role="alert" hidden></div>
+  <div id="planBar">
+    <div class="row"><h2>Choose a reading</h2><a href="/Sundarkand.pdf" target="_blank" rel="noopener" id="sheet">Open singers’ PDF ↗</a></div>
+    <nav id="plans" aria-label="Reading plan"></nav>
+  </div>
+  <div class="layout">
+    <section id="reading" class="panel">
+      <div class="row"><span id="eyebrow" class="over"></span><span id="duration"></span></div>
+      <h1 id="title"></h1>
+      <p id="task"></p>
+      <div id="sound"></div>
+      <div class="paper" id="paper">
+        <div class="row"><strong id="form"></strong><span id="page"></span></div>
+        <div id="lines" aria-live="polite"></div>
+        <div id="refrain" lang="hi" hidden></div>
+        <div id="tip"></div>
+      </div>
+      <div class="row pager"><button id="prev">← Back</button><span id="step"></span><button id="next">Next →</button></div>
+      <p class="hint" id="guide"></p>
+    </section>
+    <aside>
+      <section class="panel" id="inputs">
+        <div class="row"><h2>Microphones</h2><button class="text" id="refresh">↻ Refresh</button></div>
+        <div id="devices"></div>
+        <p class="hint" id="deviceTip"></p>
+        <div id="transport">
+          <div class="row"><span id="status" role="status">Ready</span><time id="time">00:00</time></div>
+          <div class="actions"><button id="test">Test levels</button><button class="record" id="start">● Start recording</button><button id="stop" class="record" hidden>■ Stop &amp; review</button></div>
+          <small id="transportHint">Test levels without saving. Start records the selected inputs.</small>
+        </div>
+      </section>
+      <section class="panel" id="review" hidden>
+        <div class="row"><h2>Listen back</h2><button id="back" class="text">New take</button></div>
+        <p class="hint" id="takeDate"></p>
+        <label id="mixPicker" hidden>Listen to
+          <select id="version">
+            <option value="">Original recording</option>
+            <option value="light">Simulated · Light background (+18 dB)</option>
+            <option value="medium">Simulated · Medium background (+10 dB)</option>
+            <option value="strong">Simulated · Strong background (+4 dB)</option>
+          </select>
+        </label>
+        <div id="players"></div>
+        <div id="quality"></div>
+        <button id="takeFolder">Open this take’s folder</button>
+      </section>
+      <section class="panel" id="notes">
+        <div class="row"><h2>Take notes</h2><small id="savedNote" role="status"></small></div>
+        <details id="noteBody"><summary>Describe what happened</summary>
+          <label>Who sang?<input id="singers" maxlength="5000" placeholder="e.g. Two groups, leads wore the K9s"></label>
+          <label>Background sound during recording<select id="noise">
+            <option value="">Choose what you heard</option><option>Quiet / none</option><option>Room noise only</option><option>Tabla and bells</option><option>Instruments and room noise</option><option>Loudspeaker / echo</option><option>Other or changing</option>
+          </select></label>
+          <label>What did you actually record?<textarea id="actual" maxlength="5000" rows="3" placeholder="Where you started and stopped, skipped lines, changes of lead…"></textarea></label>
+          <label>Anything else?<textarea id="comments" maxlength="5000" rows="2" placeholder="Mic position, interruptions, extra राम…"></textarea></label>
+        </details>
+        <div id="submitArea" hidden>
+          <div id="mixChoice">
+            <label><input type="checkbox" id="addMixes"> Make three background copies</label>
+            <small>Uses percussion and room sound from past Paaths. The original stays unchanged.</small>
+          </div>
+          <button class="primary" id="submit">Submit take locally</button><small id="submitHint" role="status"></small>
+          <button id="continue" hidden>Next reading →</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+  <footer>Saved on this PC in <strong>test data / Guided recordings</strong> · Nothing is uploaded · Live Paath stays separate</footer>
+</main>
+<dialog id="drawer"><div class="row"><h2>Saved takes</h2><button id="close">Close</button></div><p>Listen back, update your notes or submit a draft.</p><div id="list"></div></dialog>
+</body>
+</html>

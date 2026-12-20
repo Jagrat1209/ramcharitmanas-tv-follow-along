@@ -1,0 +1,205 @@
+{
+  "combined": {
+    "report": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.175,
+      "delay_s_p95": 1.55,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only"
+    },
+    "suggestions": [],
+    "events": [
+      {
+        "event": "proposal",
+        "at_s": 23.8,
+        "window_start_s": 21.7,
+        "window_end_s": 23.3,
+        "inference_ms": 500.0,
+        "correct": true,
+        "delay_s": 0.8000000000000007,
+        "intervals": [],
+        "from_id": "ayodhya-p0450-04",
+        "passage_id": "ayodhya-p0450-05",
+        "score": 3.852,
+        "other_score": 1.798,
+        "words_used": null,
+        "cue": "next_block"
+      },
+      {
+        "event": "proposal",
+        "at_s": 41.8,
+        "window_start_s": 39.699999999999996,
+        "window_end_s": 41.3,
+        "inference_ms": 500.0,
+        "correct": true,
+        "delay_s": 1.5499999999999972,
+        "intervals": [],
+        "from_id": "ayodhya-p0450-05",
+        "passage_id": "ayodhya-p0450-06",
+        "score": 2.772,
+        "other_score": 2.094,
+        "words_used": null,
+        "cue": "next_block"
+      }
+    ],
+    "selected": {
+      "A": 80,
+      "room": 0
+    },
+    "switches": 0
+  },
+  "drop": {
+    "report": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 2,
+      "late": 1,
+      "never_proposed_in_transition": 1,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 3.35,
+      "delay_s_p95": 3.35,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only"
+    },
+    "suggestions": [],
+    "events": [
+      {
+        "event": "simulated_manual_correction",
+        "at_s": 40.6,
+        "passage_id": "ayodhya-p0450-05"
+      },
+      {
+        "event": "proposal",
+        "at_s": 43.6,
+        "window_start_s": 41.5,
+        "window_end_s": 43.1,
+        "inference_ms": 500.0,
+        "correct": true,
+        "delay_s": 3.3500000000000014,
+        "intervals": [],
+        "from_id": "ayodhya-p0450-05",
+        "passage_id": "ayodhya-p0450-06",
+        "score": 5.297,
+        "other_score": 2.224,
+        "words_used": null,
+        "cue": "next_block"
+      }
+    ],
+    "selected": {
+      "gap": 43,
+      "room": 37
+    },
+    "switches": 5
+  },
+  "three": {
+    "report": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 8.075,
+      "delay_s_p95": 12.8,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only"
+    },
+    "suggestions": [],
+    "events": [
+      {
+        "event": "proposal",
+        "at_s": 35.8,
+        "window_start_s": 33.699999999999996,
+        "window_end_s": 35.3,
+        "inference_ms": 500.0,
+        "correct": true,
+        "delay_s": 12.799999999999997,
+        "intervals": [],
+        "from_id": "ayodhya-p0450-04",
+        "passage_id": "ayodhya-p0450-05",
+        "score": 5.352,
+        "other_score": 1.772,
+        "words_used": null,
+        "cue": "next_block"
+      },
+      {
+        "event": "proposal",
+        "at_s": 43.6,
+        "window_start_s": 41.5,
+        "window_end_s": 43.1,
+        "inference_ms": 500.0,
+        "correct": true,
+        "delay_s": 3.3500000000000014,
+        "intervals": [],
+        "from_id": "ayodhya-p0450-05",
+        "passage_id": "ayodhya-p0450-06",
+        "score": 7.068,
+        "other_score": 2.224,
+        "words_used": null,
+        "cue": "next_block"
+      }
+    ],
+    "selected": {
+      "gap": 40,
+      "other": 40,
+      "room": 0
+    },
+    "switches": 5
+  }
+}

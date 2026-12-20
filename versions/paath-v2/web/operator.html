@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Paath controls · Ramcharitmanas</title>
+  <!-- phone-control-key -->
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/operator.js"></script>
+</head>
+<body class="operator">
+  <header class="operator-header">
+    <div class="operator-header-inner">
+      <div class="brand">
+        <svg viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 45Q8 25 32 3Q56 25 32 45ZM32 45Q8 44 9 13Q31 21 32 45ZM32 45Q56 44 55 13Q33 21 32 45Z"/>
+          <path d="M32 45Q10 54 2 28L12 31M32 45Q54 54 62 28L52 31M17 52H47M32 45V24"/>
+        </svg>
+        <p class="book-name" lang="hi">श्रीरामचरितमानस</p>
+        <h1>Paath controls</h1>
+        <span class="coverage-notice" id="coverage-notice" hidden></span>
+      </div>
+      <div class="display-controls">
+        <p id="connection" class="connection" role="status">Connecting…</p>
+        <a id="listen-link" href="/listen" hidden>First doha replay</a>
+        <a class="button open-tv" id="open-tv" href="/tv" target="paath-tv">Open TV display <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="operator-main">
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="operator-grid">
+      <section class="panel follow-panel" aria-label="Recital position">
+        <div class="panel-header" lang="hi">
+          <h2 id="operator-location"></h2>
+          <span id="operator-doha"></span>
+        </div>
+        <div class="readings operator-readings" lang="hi">
+          <section class="reading" data-slot="previous" hidden>
+            <p class="verse"></p>
+          </section>
+          <section class="reading active" data-slot="current" aria-current="true" aria-live="polite" aria-atomic="true">
+            <p class="verse">पाठ खुल रहा है…</p>
+          </section>
+          <section class="reading" data-slot="next" hidden>
+            <p class="verse"></p>
+          </section>
+        </div>
+        <div class="navigation">
+          <button id="previous" class="button nav-button" type="button" aria-keyshortcuts="ArrowLeft" disabled><kbd aria-hidden="true">←</kbd> Previous</button>
+          <button id="next" class="button primary nav-button" type="button" aria-keyshortcuts="ArrowRight" disabled>Next <kbd aria-hidden="true">→</kbd></button>
+          <button id="previous-doha" class="doha-button" type="button" aria-keyshortcuts="ArrowUp" disabled><kbd aria-hidden="true">↑</kbd> Previous दोहा</button>
+          <button id="next-doha" class="doha-button" type="button" aria-keyshortcuts="ArrowDown" disabled>Next दोहा <kbd aria-hidden="true">↓</kbd></button>
+        </div>
+      </section>
+
+      <div class="operator-tools">
+        <details class="panel phone-panel" id="suggest-controls" hidden>
+          <summary>Audio controls <span id="suggest-mode" class="mode-label">Manual</span></summary>
+          <div class="audio-session">
+          <div>
+          <p class="phone-status setup-only">Auto can advance on a चौपाई ending. After a दोहा, it waits for the next block. <a href="/replay" target="_blank">Rehearsals ↗</a></p>
+          <p id="audio-source" class="phone-status" hidden></p>
+          <div class="suggest-input">
+            <label for="engine">Offline recognizer</label>
+            <select id="engine">
+              <option value="alignment">Hindi audio alignment</option>
+              <option value="recording">Match known playback · first doha only</option>
+              <option value="whisper">Whisper · needs Launch Whisper.cmd</option>
+            </select>
+            <label for="microphone">Windows microphone</label>
+            <select id="microphone" disabled></select>
+            <div class="input-options">
+              <label for="compat-inputs"><input type="checkbox" id="compat-inputs" disabled> Show compatibility inputs</label>
+              <small id="input-count" class="phone-status"></small>
+            </div>
+            <div class="audio-actions">
+              <button class="button" id="refresh-mics" type="button">Refresh inputs</button>
+              <button class="button" id="test-input" type="button" disabled>Test input</button>
+              <button class="button primary" id="start-suggest" type="button" disabled>Start Suggest</button>
+              <button class="button" id="start-auto" type="button" disabled>Start Auto</button>
+              <button class="button" id="stop-suggest" type="button" hidden>Switch to Manual</button>
+            </div>
+          </div>
+          <div class="setup-only practice-options" id="practice-options" hidden>
+            <label for="take">Practice without a microphone</label>
+            <div class="audio-actions">
+              <select id="take">
+                <option value="known">First doha · Match known playback</option>
+                <option value="first">First doha · Hindi alignment</option>
+              </select>
+              <button class="button" id="take-start" type="button">Go to first marked passage</button>
+              <button class="button practice-button" id="start-practice" type="button" hidden>Practice with recording</button>
+              <button class="button practice-button" id="practice-auto" type="button" hidden>Practice in Auto</button>
+            </div>
+          </div>
+          <audio id="practice-audio" preload="none"></audio>
+          <p class="phone-status" id="practice-info" hidden></p>
+          <p id="mic-error" class="error" role="alert" hidden></p>
+          <div class="input-status">
+            <p id="suggest-status" class="phone-status" role="status">Manual mode</p>
+            <span class="phone-status" id="analysis-time"></span>
+          </div>
+          </div>
+          <p class="audio-wait" id="audio-wait" hidden>Waiting for a clear match.</p>
+          <div class="destination suggestion" id="suggestion" hidden>
+            <p><strong>Proposed next passage</strong></p>
+            <p class="destination-location" id="suggestion-location" lang="hi"></p>
+            <p class="verse" id="suggestion-verse" lang="hi"></p>
+          </div>
+          <div class="input-level" id="input-level" hidden>
+            <p id="input-level-label">Audio input level</p>
+            <meter id="mic-level" min="0" max="12000" low="90" value="0" aria-labelledby="input-level-label"></meter>
+          </div>
+          </div>
+        </details>
+        <details class="panel" open>
+          <summary>Quick jump</summary>
+          <form id="quick-form">
+            <label for="quick-kand">Kāṇḍ</label>
+            <div class="quick-kand-row">
+              <select id="quick-kand" lang="hi" disabled></select>
+              <button class="button" id="go-kand" type="button" disabled>Go to kāṇḍ</button>
+            </div>
+            <label for="quick-number">Doha or soratha number</label>
+            <input id="quick-number" type="search" placeholder="10 or १० (ख)" autocomplete="off" disabled>
+            <label for="quick-verse">Numbered passage</label>
+            <select id="quick-verse" lang="hi" disabled></select>
+            <button class="button" id="go-verse" type="submit" disabled>Go to verse</button>
+          </form>
+        </details>
+        <details class="panel jump-panel">
+          <summary>Jump to a passage</summary>
+          <form id="jump-form">
+            <label for="printed-page">Printed page</label>
+            <select id="printed-page" lang="hi" disabled></select>
+            <label for="passage">Exact passage</label>
+            <select id="passage" lang="hi" disabled></select>
+            <div class="destination" id="destination" lang="hi" hidden>
+              <p class="destination-location" id="destination-location"></p>
+              <p class="context" id="destination-before"></p>
+              <p class="verse" id="destination-verse"></p>
+              <p class="context" id="destination-after"></p>
+            </div>
+            <button class="button jump-button" id="jump" type="submit" disabled>Jump to selected passage</button>
+          </form>
+        </details>
+        <details class="panel phone-panel" id="phone-controls" hidden>
+          <summary>Phone controls</summary>
+          <p id="phone-status" class="phone-status" role="status"></p>
+          <form id="phone-enable" hidden>
+            <label for="phone-network">Laptop network</label>
+            <select id="phone-network"></select>
+            <button class="button primary" id="phone-start" type="submit">Enable phone access</button>
+          </form>
+          <button class="button" id="phone-refresh" type="button" hidden>Refresh networks</button>
+          <div class="phone-ready" id="phone-ready" hidden>
+            <img id="phone-qr" width="160" height="160" alt="Scan to open the phone controls">
+            <div>
+              <p>On the same Wi-Fi, scan the code or open this link on your phone.</p>
+              <a id="phone-link"></a>
+              <p class="pin-line">Session PIN <strong id="phone-pin"></strong></p>
+              <button class="button" id="phone-stop" type="button">Turn off phone access</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<style>
+  #paath-tv-demo {
+    color-scheme: light dark;
+    --demo-bg: light-dark(#fff8e9, #201a16);
+    --demo-ink: light-dark(#2e2119, #fff3dc);
+    --demo-muted: light-dark(#695343, #d6bfa8);
+    --demo-active: light-dark(#ffe1a6, #513511);
+    --demo-edge: light-dark(#8b4b0a, #ffbd65);
+    --demo-rule: light-dark(#d7c3a7, #684e36);
+    --chaupai-bg: light-dark(#dceee8, #12493c);
+    --chaupai-ink: light-dark(#18483a, #cbfbeb);
+    --doha-bg: light-dark(#e3e8ff, #2d4072);
+    --doha-ink: light-dark(#243b79, #e1e9ff);
+    --other-bg: light-dark(#f2e2f1, #553052);
+    --other-ink: light-dark(#692e63, #ffe4fa);
+    font: 15px/1.45 system-ui, sans-serif;
+  }
+  #paath-tv-demo .tv {
+    box-sizing: border-box;
+    background: var(--demo-bg);
+    color: var(--demo-ink);
+    padding: clamp(12px, 3vw, 30px);
+    min-block-size: clamp(340px, 52vw, 480px);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 12px;
+  }
+  #paath-tv-demo .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding-block-end: 10px;
+    border-block-end: 1px solid var(--demo-rule);
+  }
+  #paath-tv-demo .masthead strong { font-size: clamp(18px, 2.7vw, 26px); }
+  #paath-tv-demo .locator { color: var(--demo-muted); }
+  #paath-tv-demo .readings { display: grid; align-content: center; gap: 9px; }
+  #paath-tv-demo .reading {
+    padding: 7px clamp(8px, 2vw, 20px);
+    border-inline-start: 4px solid transparent;
+    color: var(--demo-muted);
+  }
+  #paath-tv-demo .active {
+    background: var(--demo-active);
+    border-color: var(--demo-edge);
+    color: var(--demo-ink);
+    padding-block: 9px;
+  }
+  #paath-tv-demo small { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; font-size: 12px; font-weight: 600; }
+  #paath-tv-demo .verse-type { padding: 1px 7px; border-radius: 4px; }
+  #paath-tv-demo .verse-type[data-group="chaupai"] { color: var(--chaupai-ink); background: var(--chaupai-bg); }
+  #paath-tv-demo .verse-type[data-group="doha"] { color: var(--doha-ink); background: var(--doha-bg); }
+  #paath-tv-demo .verse-type[data-group="other"] { color: var(--other-ink); background: var(--other-bg); }
+  #paath-tv-demo .verse {
+    margin: 3px 0 0;
+    font: 500 clamp(16px, 2.5vw, 27px)/1.52 "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  #paath-tv-demo .active .verse { font-size: clamp(21px, 3.25vw, 36px); font-weight: 650; }
+  #paath-tv-demo .line { display: block; }
+  #paath-tv-demo .controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px 16px; padding-top: 12px; }
+  #paath-tv-demo .nav-buttons { display: flex; gap: 8px; }
+  #paath-tv-demo label { display: grid; gap: 3px; font-size: 13px; max-width: 100%; }
+  #paath-tv-demo select, #paath-tv-demo button { min-height: 38px; max-width: 100%; font: inherit; padding: 4px 8px; }
+  @media (pointer: coarse) {
+    #paath-tv-demo select, #paath-tv-demo button { min-height: 44px; }
+  }
+</style>
+<section id="paath-tv-demo" aria-label="Ramcharitmanas TV layout sample">
+  <div class="tv" lang="hi" aria-label="टीवी दृश्य">
+    <header class="masthead">
+      <strong data-kand></strong>
+      <span class="locator" data-page></span>
+    </header>
+    <div class="readings">
+      <section class="reading" data-slot="previous"><small></small><p class="verse"></p></section>
+      <section class="reading active" aria-current="true" aria-live="polite" aria-atomic="true" data-slot="current"><small></small><p class="verse"></p></section>
+      <section class="reading" data-slot="next"><small></small><p class="verse"></p></section>
+    </div>
+  </div>
+  <div class="controls" aria-label="Sample controls">
+    <div class="nav-buttons">
+      <button type="button" data-back>← Previous</button>
+      <button type="button" data-next>Next →</button>
+    </div>
+    <label>Go to sample case<select data-jump></select></label>
+    <label>Long छंद<select data-chhand><option value="whole">Whole छंद</option><option value="split">Split into two parts</option></select></label>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('paath-tv-demo');
+  const cases = [
+    { id: 'opening', name: 'Opening श्लोक and start boundary', type: 'श्लोक', page: '१७', lines: ['वर्णानामर्थसंघानां रसानां छन्दसामपि।', 'मङ्गलानां च कर्त्तारौ वन्दे वाणीविनायकौ॥'] },
+    { id: 'chaupai', name: 'Regular चौपाई', type: 'चौपाई', page: '३१', lines: ['जदपि कबित रस एकउ नाहीं। राम प्रताप प्रगट एहि माहीं॥'] },
+    { id: 'wrap', name: 'Wrapped चौपाई after commentary', type: 'चौपाई', page: '३१', lines: ['सोइ भरोस मोरें मन आवा।', 'केहि न सुसंग बड़प्पन पावा॥'] },
+    { id: 'chhand', name: 'Four-line छंद', type: 'छंद', page: '३१', lines: ['मंगल करनि कलिमलहरनि तुलसी कथा रघुनाथ की।', 'गति कूर कबिता सरित की ज्यों सरित पावन पाथ की॥', 'प्रभु सुजस संगति भनिति भलि होइहि सुजन मन भावनी।', 'भव अंग भूति मसान की सुमिरत सुहावनि पावनी॥'] },
+    { id: 'doha-a', name: 'Numbered दोहा १० (क)', type: 'दोहा १० (क)', page: '३१', lines: ['प्रिय लागि अति सबहि मम भनिति राम जस संग।', 'दारु बिचारु कि करइ कोउ बंदिअ मलय प्रसंग॥'] },
+    { id: 'doha-b', name: 'Numbered दोहा १० (ख)', type: 'दोहा १० (ख)', page: '३१', lines: ['स्याम सुरभि पय बिसद अति गुनद करहिं सब पान।', 'गिरा ग्राम्य सिय राम जस गावहिं सुनहिं सुजान॥'] },
+    { id: 'boundary', name: 'सोरठा spanning two printed pages', type: 'सोरठा', page: '३१–३२', lines: ['जो सुमिरत सिधि होइ गन नायक करिबर बदन।', 'करउ अनुग्रह सोइ बुद्धि रासि सुभ गुन सदन॥'] },
+    { id: 'repeat', name: 'Repeated verse at a different position', type: 'चौपाई', page: '३३', lines: ['जदपि कबित रस एकउ नाहीं। राम प्रताप प्रगट एहि माहीं॥'] },
+    { id: 'before-kand', name: 'Before the kāṇḍ changes', type: 'चौपाई', kand: 'किष्किन्धाकाण्ड', page: '७१४', lines: ['हरषि पवनसुत सुनि बर बानी।', 'करि प्रनाम तब चलेउ हनुमाना॥'] },
+    { id: 'kand', name: 'New kāṇḍ with a long श्लोक', type: 'श्लोक', kand: 'सुन्दरकाण्ड', page: '७१५', lines: ['शान्तं शाश्वतमप्रमेयमनघं निर्वाणशान्तिप्रदं', 'ब्रह्माशम्भुफणीन्द्रसेव्यमनिशं वेदान्तवेद्यं विभुम्।', 'रामाख्यं जगदीश्वरं सुरगुरुं मायामनुष्यं हरिं', 'वन्देऽहं करुणाकरं रघुवरं भूपालचूडामणिम्॥'] },
+    { id: 'end', name: 'End of sample', type: 'चौपाई', kand: 'सुन्दरकाण्ड', page: '७१६', lines: ['जामवंत के बचन सुहाए।', 'सुनि हनुमंत हृदय अति भाए॥'] }
+  ];
+  const jump = root.querySelector('[data-jump]');
+  const mode = root.querySelector('[data-chhand]');
+  const back = root.querySelector('[data-back]');
+  const next = root.querySelector('[data-next]');
+  const kand = root.querySelector('[data-kand]');
+  const page = root.querySelector('[data-page]');
+  const slots = [
+    [root.querySelector('[data-slot="previous"]'), 'पिछला', -1],
+    [root.querySelector('[data-slot="current"]'), 'अभी', 0],
+    [root.querySelector('[data-slot="next"]'), 'अगला', 1]
+  ];
+  for (const entry of cases) jump.add(new Option(entry.name, entry.id));
+  let queue = cases;
+  let index = 1;
+
+  function render() {
+    const current = queue[index];
+    kand.textContent = current.kand || 'बालकाण्ड';
+    page.textContent = `नमूना पृष्ठ ${current.page}`;
+    jump.value = current.id;
+    back.disabled = index === 0;
+    next.disabled = index === queue.length - 1;
+    for (const [slot, label, offset] of slots) {
+      const entry = queue[index + offset];
+      const caption = slot.querySelector('small');
+      caption.textContent = label;
+      if (entry) {
+        const tag = document.createElement('span');
+        tag.className = 'verse-type';
+        tag.dataset.group = entry.type === 'चौपाई' ? 'chaupai' : entry.type.startsWith('दोहा') ? 'doha' : 'other';
+        tag.textContent = entry.type;
+        caption.append(tag);
+      }
+      const verse = slot.querySelector('.verse');
+      const lines = entry?.lines ?? [offset < 0 ? 'पाठ का आरम्भ' : 'नमूना समाप्त'];
+      verse.replaceChildren(...lines.map(text => {
+        const line = document.createElement('span');
+        line.className = 'line';
+        line.textContent = text;
+        return line;
+      }));
+    }
+  }
+
+  function move(delta) {
+    const target = index + delta;
+    if (target < 0 || target >= queue.length) return;
+    index = target;
+    render();
+  }
+
+  back.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  jump.addEventListener('change', () => {
+    index = queue.findIndex(entry => entry.id === jump.value);
+    render();
+  });
+  mode.addEventListener('change', () => {
+    const id = queue[index].id;
+    queue = mode.value === 'split' ? cases.flatMap(entry => {
+      if (entry.id !== 'chhand') return [entry];
+      return [
+        { ...entry, type: 'छंद · पहला भाग', lines: entry.lines.slice(0, 2) },
+        { ...entry, type: 'छंद · दूसरा भाग', lines: entry.lines.slice(2) }
+      ];
+    }) : cases;
+    index = queue.findIndex(entry => entry.id === id);
+    render();
+  });
+  root.addEventListener('keydown', event => {
+    if (event.target.tagName === 'SELECT' || event.repeat) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  render();
+})();
+</script>

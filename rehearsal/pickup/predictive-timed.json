@@ -1,0 +1,317 @@
+{
+  "originals": {
+    "transitions": 9,
+    "within_2s": 5,
+    "late": 3,
+    "never_proposed_in_transition": 1,
+    "false_advances": 0,
+    "a": 3,
+    "b": 2,
+    "median_s": 1.793,
+    "max_s": 13.5372,
+    "half_second": 1,
+    "goal_band": 1,
+    "median_analysis_ms": 565.0,
+    "proposals": [
+      {
+        "take": "a",
+        "at_s": 23.894,
+        "correct": true,
+        "cue": "next_block",
+        "delay_s": 0.894
+      },
+      {
+        "take": "a",
+        "at_s": 40.75,
+        "correct": true,
+        "cue": "estimated",
+        "delay_s": 0.4998
+      },
+      {
+        "take": "a",
+        "at_s": 58.147,
+        "correct": true,
+        "cue": "sung_opening",
+        "delay_s": 1.5967
+      },
+      {
+        "take": "a",
+        "at_s": 102.887,
+        "correct": true,
+        "cue": "next_block",
+        "delay_s": 13.5372
+      },
+      {
+        "take": "b",
+        "at_s": 75.634,
+        "correct": true,
+        "cue": "next_block",
+        "delay_s": 6.9839
+      },
+      {
+        "take": "b",
+        "at_s": 86.923,
+        "correct": true,
+        "cue": "next_block",
+        "delay_s": 2.9235
+      },
+      {
+        "take": "b",
+        "at_s": 100.49,
+        "correct": true,
+        "cue": "next_block",
+        "delay_s": 1.9899
+      },
+      {
+        "take": "b",
+        "at_s": 114.669,
+        "correct": true,
+        "cue": "next_block",
+        "delay_s": 1.4692
+      }
+    ]
+  },
+  "clips": {
+    "a/predictive-clean": {
+      "report": {
+        "event": "report",
+        "transitions": 5,
+        "manual_only_transitions": 0,
+        "within_2s": 3,
+        "within_2s_percent": 60.0,
+        "missed_2s": 2,
+        "late": 1,
+        "never_proposed_in_transition": 1,
+        "false_advances": 0,
+        "false_during": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 0
+        },
+        "distant_advances": 0,
+        "early_advances": 0,
+        "within_500ms": 1,
+        "marked_intervals": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 1
+        },
+        "delay_s_median": 1.245,
+        "delay_s_p95": 13.537,
+        "inference_ms_median": 446.2,
+        "benchmark": "tuning only"
+      },
+      "moves": [
+        {
+          "at_s": 23.894045799970627,
+          "delay_s": 0.8940457999706268,
+          "cue": "next_block",
+          "correct": true
+        },
+        {
+          "at_s": 40.74980579997646,
+          "delay_s": 0.4998057999764569,
+          "cue": "estimated",
+          "correct": true
+        },
+        {
+          "at_s": 58.1467413000064,
+          "delay_s": 1.5967413000064,
+          "cue": "sung_opening",
+          "correct": true
+        },
+        {
+          "at_s": 102.88722519995645,
+          "delay_s": 13.537225199956453,
+          "cue": "next_block",
+          "correct": true
+        }
+      ]
+    },
+    "b/predictive-clean": {
+      "report": {
+        "event": "report",
+        "transitions": 4,
+        "manual_only_transitions": 0,
+        "within_2s": 2,
+        "within_2s_percent": 50.0,
+        "missed_2s": 2,
+        "late": 2,
+        "never_proposed_in_transition": 0,
+        "false_advances": 0,
+        "false_during": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 0
+        },
+        "distant_advances": 0,
+        "early_advances": 0,
+        "within_500ms": 0,
+        "marked_intervals": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 1
+        },
+        "delay_s_median": 2.457,
+        "delay_s_p95": 6.984,
+        "inference_ms_median": 579.0,
+        "benchmark": "tuning only"
+      },
+      "moves": [
+        {
+          "at_s": 75.63388930005021,
+          "delay_s": 6.983889300050208,
+          "cue": "next_block",
+          "correct": true
+        },
+        {
+          "at_s": 86.92347320006229,
+          "delay_s": 2.92347320006229,
+          "cue": "next_block",
+          "correct": true
+        },
+        {
+          "at_s": 100.48985790001461,
+          "delay_s": 1.9898579000146128,
+          "cue": "next_block",
+          "correct": true
+        },
+        {
+          "at_s": 114.66921230003936,
+          "delay_s": 1.4692123000393593,
+          "cue": "next_block",
+          "correct": true
+        }
+      ]
+    },
+    "predictive-gap": {
+      "report": {
+        "event": "report",
+        "transitions": 2,
+        "manual_only_transitions": 0,
+        "within_2s": 2,
+        "within_2s_percent": 100.0,
+        "missed_2s": 0,
+        "late": 0,
+        "never_proposed_in_transition": 0,
+        "false_advances": 0,
+        "false_during": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 0
+        },
+        "distant_advances": 0,
+        "early_advances": 0,
+        "within_500ms": 0,
+        "marked_intervals": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 0
+        },
+        "delay_s_median": 1.215,
+        "delay_s_p95": 1.554,
+        "inference_ms_median": 576.5,
+        "benchmark": "modified audio only"
+      },
+      "moves": [
+        {
+          "at_s": 24.554061300004832,
+          "delay_s": 1.5540613000048324,
+          "cue": "return_after_gap",
+          "correct": true
+        },
+        {
+          "at_s": 41.12580610002624,
+          "delay_s": 0.8758061000262387,
+          "cue": "estimated",
+          "correct": true
+        }
+      ]
+    },
+    "predictive-other": {
+      "report": {
+        "event": "report",
+        "transitions": 2,
+        "manual_only_transitions": 0,
+        "within_2s": 2,
+        "within_2s_percent": 100.0,
+        "missed_2s": 0,
+        "late": 0,
+        "never_proposed_in_transition": 0,
+        "false_advances": 0,
+        "false_during": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 0
+        },
+        "distant_advances": 0,
+        "early_advances": 0,
+        "within_500ms": 1,
+        "marked_intervals": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 0
+        },
+        "delay_s_median": 0.791,
+        "delay_s_p95": 1.234,
+        "inference_ms_median": 582.1,
+        "benchmark": "modified audio only"
+      },
+      "moves": [
+        {
+          "at_s": 24.23397170001408,
+          "delay_s": 1.2339717000140809,
+          "cue": "estimated",
+          "correct": true
+        },
+        {
+          "at_s": 40.597399300022516,
+          "delay_s": 0.3473993000225164,
+          "cue": "estimated",
+          "correct": true
+        }
+      ]
+    },
+    "predictive-group": {
+      "report": {
+        "event": "report",
+        "transitions": 3,
+        "manual_only_transitions": 0,
+        "within_2s": 0,
+        "within_2s_percent": 0.0,
+        "missed_2s": 3,
+        "late": 0,
+        "never_proposed_in_transition": 3,
+        "false_advances": 0,
+        "false_during": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 0
+        },
+        "distant_advances": 0,
+        "early_advances": 0,
+        "within_500ms": 0,
+        "marked_intervals": {
+          "pause": 0,
+          "repeat": 0,
+          "handover": 0,
+          "refrain": 1
+        },
+        "delay_s_median": null,
+        "delay_s_p95": null,
+        "inference_ms_median": 565.4,
+        "benchmark": "tuning only"
+      },
+      "moves": []
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "controls": 5692,
+ "windows": 20,
+ "counts": {
+  "safe": 0,
+  "balanced": 0,
+  "aggressive": 10
+ },
+ "proposals": {
+  "safe": [],
+  "balanced": [],
+  "aggressive": [
+   [
+    "ayodhya-p0442-02",
+    "A",
+    80.3,
+    "next_block",
+    3.208,
+    1.592
+   ],
+   [
+    "aranya-p0625-02",
+    "A",
+    77.9,
+    "timed_return",
+    3,
+    0
+   ],
+   [
+    "kishkindha-p0699-02",
+    "B",
+    62.3,
+    "next_block",
+    2.452,
+    1.652
+   ],
+   [
+    "kishkindha-p0705-03",
+    "B",
+    62.3,
+    "next_block",
+    2.452,
+    1.652
+   ],
+   [
+    "sundar-p0718-05",
+    "B",
+    62.3,
+    "next_block",
+    2.452,
+    1.652
+   ],
+   [
+    "sundar-p0734-06",
+    "B",
+    62.3,
+    "next_block",
+    2.452,
+    1.527
+   ],
+   [
+    "sundar-p0736-02",
+    "A",
+    74.9,
+    "timed_return",
+    3,
+    0
+   ],
+   [
+    "uttar-p0919-01",
+    "A",
+    74.9,
+    "timed_return",
+    3,
+    0
+   ],
+   [
+    "uttar-p0952-03",
+    "A",
+    73.7,
+    "next_block",
+    2.488,
+    1.594
+   ],
+   [
+    "uttar-p0975-05",
+    "A",
+    80.3,
+    "next_block",
+    3.208,
+    1.792
+   ]
+  ]
+ }
+}

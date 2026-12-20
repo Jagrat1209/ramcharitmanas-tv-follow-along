@@ -1,0 +1,1822 @@
+{
+  "A": {
+    "aggressive_chant": {
+      "windows": 19,
+      "false": 0,
+      "melody": 0
+    },
+    "aggressive_off": {
+      "transitions": 5,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 60.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.55,
+      "delay_s_p95": 13.65,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 23.8,
+          "delay_s": 0.8000000000000007
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 41.8,
+          "delay_s": 1.5499999999999972
+        },
+        {
+          "cue": "sung_opening",
+          "correct": true,
+          "at_s": 58.0,
+          "delay_s": 1.4500000000000028
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 103.0,
+          "delay_s": 13.650000000000006
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 10.099999999999994
+        }
+      ]
+    },
+    "aggressive_on": {
+      "transitions": 5,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 60.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.45,
+      "delay_s_p95": 13.65,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 23.8,
+          "delay_s": 0.8000000000000007
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 41.2,
+          "delay_s": 0.9500000000000028
+        },
+        {
+          "cue": "sung_opening",
+          "correct": true,
+          "at_s": 58.0,
+          "delay_s": 1.4500000000000028
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 103.0,
+          "delay_s": 13.650000000000006
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 10.099999999999994
+        }
+      ]
+    },
+    "very_aggressive_chant": {
+      "windows": 19,
+      "false": 0,
+      "melody": 0
+    },
+    "very_aggressive_off": {
+      "transitions": 5,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 60.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.45,
+      "delay_s_p95": 13.65,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 23.8,
+          "delay_s": 0.8000000000000007
+        },
+        {
+          "cue": "tune_return",
+          "correct": true,
+          "at_s": 41.2,
+          "delay_s": 0.9500000000000028
+        },
+        {
+          "cue": "sung_opening",
+          "correct": true,
+          "at_s": 58.0,
+          "delay_s": 1.4500000000000028
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 103.0,
+          "delay_s": 13.650000000000006
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 10.099999999999994
+        }
+      ]
+    },
+    "very_aggressive_on": {
+      "transitions": 5,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 60.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.45,
+      "delay_s_p95": 13.65,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 23.8,
+          "delay_s": 0.8000000000000007
+        },
+        {
+          "cue": "tune_return",
+          "correct": true,
+          "at_s": 41.2,
+          "delay_s": 0.9500000000000028
+        },
+        {
+          "cue": "sung_opening",
+          "correct": true,
+          "at_s": 58.0,
+          "delay_s": 1.4500000000000028
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 103.0,
+          "delay_s": 13.650000000000006
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 10.099999999999994
+        }
+      ]
+    }
+  },
+  "B": {
+    "aggressive_chant": {
+      "windows": 11,
+      "false": 0,
+      "melody": 0
+    },
+    "aggressive_off": {
+      "transitions": 4,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 50.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 2.3,
+      "delay_s_p95": 6.75,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 75.4,
+          "delay_s": 6.75
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 86.8,
+          "delay_s": 2.799999999999997
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 100.0,
+          "delay_s": 1.5
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 1.7999999999999972
+        }
+      ]
+    },
+    "aggressive_on": {
+      "transitions": 4,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 50.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 2.3,
+      "delay_s_p95": 6.75,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 75.4,
+          "delay_s": 6.75
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 86.8,
+          "delay_s": 2.799999999999997
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 99.4,
+          "delay_s": 0.9000000000000057
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 1.7999999999999972
+        }
+      ]
+    },
+    "very_aggressive_chant": {
+      "windows": 11,
+      "false": 0,
+      "melody": 0
+    },
+    "very_aggressive_off": {
+      "transitions": 4,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 75.0,
+      "missed_2s": 1,
+      "late": 1,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.7,
+      "delay_s_p95": 6.75,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 75.4,
+          "delay_s": 6.75
+        },
+        {
+          "cue": "tune_opening",
+          "correct": true,
+          "at_s": 85.6,
+          "delay_s": 1.5999999999999943
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 100.0,
+          "delay_s": 1.5
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 1.7999999999999972
+        }
+      ]
+    },
+    "very_aggressive_on": {
+      "transitions": 4,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 75.0,
+      "missed_2s": 1,
+      "late": 1,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.7,
+      "delay_s_p95": 6.75,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 75.4,
+          "delay_s": 6.75
+        },
+        {
+          "cue": "tune_opening",
+          "correct": true,
+          "at_s": 85.6,
+          "delay_s": 1.5999999999999943
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 99.4,
+          "delay_s": 0.9000000000000057
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 1.7999999999999972
+        }
+      ]
+    }
+  },
+  "group": {
+    "aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "very_aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "very_aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    }
+  },
+  "gap": {
+    "aggressive_off": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 1,
+      "within_2s_percent": 50.0,
+      "missed_2s": 1,
+      "late": 1,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.775,
+      "delay_s_p95": 2.15,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "return_after_gap",
+          "correct": true,
+          "at_s": 24.4,
+          "delay_s": 1.3999999999999986
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 42.4,
+          "delay_s": 2.1499999999999986
+        }
+      ]
+    },
+    "aggressive_on": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.175,
+      "delay_s_p95": 1.4,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "return_after_gap",
+          "correct": true,
+          "at_s": 24.4,
+          "delay_s": 1.3999999999999986
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 41.2,
+          "delay_s": 0.9500000000000028
+        }
+      ]
+    },
+    "very_aggressive_off": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 1,
+      "within_2s_percent": 50.0,
+      "missed_2s": 1,
+      "late": 1,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.775,
+      "delay_s_p95": 2.15,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "return_after_gap",
+          "correct": true,
+          "at_s": 24.4,
+          "delay_s": 1.3999999999999986
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 42.4,
+          "delay_s": 2.1499999999999986
+        }
+      ]
+    },
+    "very_aggressive_on": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.175,
+      "delay_s_p95": 1.4,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "return_after_gap",
+          "correct": true,
+          "at_s": 24.4,
+          "delay_s": 1.3999999999999986
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 41.2,
+          "delay_s": 0.9500000000000028
+        }
+      ]
+    }
+  },
+  "other": {
+    "aggressive_off": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 11.975,
+      "delay_s_p95": 12.8,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 35.8,
+          "delay_s": 12.799999999999997
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 51.4,
+          "delay_s": 11.149999999999999
+        }
+      ]
+    },
+    "aggressive_on": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 1,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 0.675,
+      "delay_s_p95": 0.9,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 23.9,
+          "delay_s": 0.8999999999999986
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 40.7,
+          "delay_s": 0.45000000000000284
+        }
+      ]
+    },
+    "very_aggressive_off": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 11.975,
+      "delay_s_p95": 12.8,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 35.8,
+          "delay_s": 12.799999999999997
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 51.4,
+          "delay_s": 11.149999999999999
+        }
+      ]
+    },
+    "very_aggressive_on": {
+      "transitions": 2,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 1,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 0.675,
+      "delay_s_p95": 0.9,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 23.9,
+          "delay_s": 0.8999999999999986
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 40.7,
+          "delay_s": 0.45000000000000284
+        }
+      ]
+    }
+  },
+  "fast": {
+    "aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "very_aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "very_aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    }
+  },
+  "slow": {
+    "aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.555,
+      "delay_s_p95": 1.76,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 28.6761875,
+          "delay_s": 1.295235119047618
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 49.6761875,
+          "delay_s": 1.759520833333326
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 68.8761875,
+          "delay_s": 1.554758928571431
+        }
+      ]
+    },
+    "aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.295,
+      "delay_s_p95": 1.555,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 28.6761875,
+          "delay_s": 1.295235119047618
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 48.4761875,
+          "delay_s": 0.5595208333333304
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 68.8761875,
+          "delay_s": 1.554758928571431
+        }
+      ]
+    },
+    "very_aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.555,
+      "delay_s_p95": 1.76,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 28.6761875,
+          "delay_s": 1.295235119047618
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 49.6761875,
+          "delay_s": 1.759520833333326
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 68.8761875,
+          "delay_s": 1.554758928571431
+        }
+      ]
+    },
+    "very_aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 3,
+      "within_2s_percent": 100.0,
+      "missed_2s": 0,
+      "late": 0,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": 1.295,
+      "delay_s_p95": 1.555,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 28.6761875,
+          "delay_s": 1.295235119047618
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 48.4761875,
+          "delay_s": 0.5595208333333304
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 68.8761875,
+          "delay_s": 1.554758928571431
+        }
+      ]
+    }
+  },
+  "insertions": {
+    "aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 66.67,
+      "missed_2s": 1,
+      "late": 1,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 1,
+        "repeat": 1,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.05,
+      "delay_s_p95": 3.55,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 34.6,
+          "delay_s": 0.6000000000000014
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 56.8,
+          "delay_s": 3.549999999999997
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 70.6,
+          "delay_s": 1.0499999999999972
+        }
+      ]
+    },
+    "aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 66.67,
+      "missed_2s": 1,
+      "late": 1,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 1,
+        "repeat": 1,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.05,
+      "delay_s_p95": 3.55,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 34.6,
+          "delay_s": 0.6000000000000014
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 56.8,
+          "delay_s": 3.549999999999997
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 70.6,
+          "delay_s": 1.0499999999999972
+        }
+      ]
+    },
+    "very_aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 66.67,
+      "missed_2s": 1,
+      "late": 1,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 1,
+        "repeat": 1,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.05,
+      "delay_s_p95": 3.55,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 34.6,
+          "delay_s": 0.6000000000000014
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 56.8,
+          "delay_s": 3.549999999999997
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 70.6,
+          "delay_s": 1.0499999999999972
+        }
+      ]
+    },
+    "very_aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 66.67,
+      "missed_2s": 1,
+      "late": 1,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 1,
+        "repeat": 1,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 1.05,
+      "delay_s_p95": 3.55,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 34.6,
+          "delay_s": 0.6000000000000014
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 56.8,
+          "delay_s": 3.549999999999997
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 70.6,
+          "delay_s": 1.0499999999999972
+        }
+      ]
+    }
+  },
+  "echo": {
+    "aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "very_aggressive_off": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    },
+    "very_aggressive_on": {
+      "transitions": 3,
+      "manual_only_transitions": 0,
+      "within_2s": 0,
+      "within_2s_percent": 0.0,
+      "missed_2s": 3,
+      "late": 0,
+      "never_proposed_in_transition": 3,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "delay_s_median": null,
+      "delay_s_p95": null,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": []
+    }
+  },
+  "instruments": {
+    "aggressive_off": {
+      "transitions": 4,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 50.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 2.3,
+      "delay_s_p95": 6.75,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 75.4,
+          "delay_s": 6.75
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 86.8,
+          "delay_s": 2.799999999999997
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 100.0,
+          "delay_s": 1.5
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 1.7999999999999972
+        }
+      ]
+    },
+    "aggressive_on": {
+      "transitions": 4,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 50.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 2.3,
+      "delay_s_p95": 6.75,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 75.4,
+          "delay_s": 6.75
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 86.8,
+          "delay_s": 2.799999999999997
+        },
+        {
+          "cue": "estimated",
+          "correct": true,
+          "at_s": 99.4,
+          "delay_s": 0.9000000000000057
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 1.7999999999999972
+        }
+      ]
+    },
+    "very_aggressive_off": {
+      "transitions": 4,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 50.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 2.3,
+      "delay_s_p95": 6.75,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 75.4,
+          "delay_s": 6.75
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 86.8,
+          "delay_s": 2.799999999999997
+        },
+        {
+          "cue": "tune_return",
+          "correct": true,
+          "at_s": 99.4,
+          "delay_s": 0.9000000000000057
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 1.7999999999999972
+        }
+      ]
+    },
+    "very_aggressive_on": {
+      "transitions": 4,
+      "manual_only_transitions": 0,
+      "within_2s": 2,
+      "within_2s_percent": 50.0,
+      "missed_2s": 2,
+      "late": 2,
+      "never_proposed_in_transition": 0,
+      "false_advances": 0,
+      "false_during": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 0
+      },
+      "distant_advances": 0,
+      "early_advances": 0,
+      "within_500ms": 0,
+      "marked_intervals": {
+        "pause": 0,
+        "repeat": 0,
+        "handover": 0,
+        "refrain": 1
+      },
+      "delay_s_median": 2.3,
+      "delay_s_p95": 6.75,
+      "inference_ms_median": null,
+      "benchmark": "modified audio only",
+      "proposals": [
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 75.4,
+          "delay_s": 6.75
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 86.8,
+          "delay_s": 2.799999999999997
+        },
+        {
+          "cue": "tune_return",
+          "correct": true,
+          "at_s": 99.4,
+          "delay_s": 0.9000000000000057
+        },
+        {
+          "cue": "next_block",
+          "correct": true,
+          "at_s": 115.0,
+          "delay_s": 1.7999999999999972
+        }
+      ]
+    }
+  }
+}

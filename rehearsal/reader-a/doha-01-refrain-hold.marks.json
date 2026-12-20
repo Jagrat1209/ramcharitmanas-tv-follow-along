@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "reader": "Reader A",
+  "audio_sha256": "275da57c3537e596d9b3a4ccb53add81acbf5b5e476e86f5270d5cbd9eaeac2d",
+  "note": "Approximate hold anchor at the refrain, not a measured verse onset.",
+  "marks": [
+    {
+      "at_s": 93,
+      "passage_id": "baal-doha-01"
+    }
+  ],
+  "intervals": [
+    {
+      "start_s": 93,
+      "end_s": 101.4813125,
+      "kind": "refrain"
+    }
+  ]
+}

@@ -1,0 +1,1227 @@
+{
+  "v2-clean-a": {
+    "on_time": 2,
+    "total": 5,
+    "late": 3,
+    "missed": 0,
+    "false": 0,
+    "early": null,
+    "half_second": 1,
+    "from_300_to_500_ms": 0,
+    "median_s": 2.301,
+    "max_s": 12.585,
+    "median_inference_ms": 502.7,
+    "cues": {
+      "next_block": 4,
+      "chaupai_end": 1
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 1.198,
+        "correct": true,
+        "at_s": 24.198
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 2.301,
+        "correct": true,
+        "at_s": 42.551
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "chaupai_end",
+        "delay_s": 0.042,
+        "correct": true,
+        "at_s": 56.592
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 12.585,
+        "correct": true,
+        "at_s": 101.935
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.412,
+        "correct": true,
+        "at_s": 114.312
+      }
+    ]
+  },
+  "v2-clean-b": {
+    "on_time": 2,
+    "total": 4,
+    "late": 1,
+    "missed": 1,
+    "false": 0,
+    "early": null,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.536,
+    "max_s": 5.478,
+    "median_inference_ms": 498.6,
+    "cues": {
+      "next_block": 3
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 5.478,
+        "correct": true,
+        "at_s": 89.478
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.503,
+        "correct": true,
+        "at_s": 100.003
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.536,
+        "correct": true,
+        "at_s": 114.736
+      }
+    ]
+  },
+  "v2-clean": {
+    "on_time": 4,
+    "total": 9,
+    "late": 4,
+    "missed": 1,
+    "false": 0,
+    "early": null,
+    "half_second": 1,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.919,
+    "max_s": 12.585,
+    "median_inference_ms": 499.6,
+    "cues": {
+      "next_block": 7,
+      "chaupai_end": 1
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 1.198,
+        "correct": true,
+        "at_s": 24.198
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 2.301,
+        "correct": true,
+        "at_s": 42.551
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "chaupai_end",
+        "delay_s": 0.042,
+        "correct": true,
+        "at_s": 56.592
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 12.585,
+        "correct": true,
+        "at_s": 101.935
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.412,
+        "correct": true,
+        "at_s": 114.312
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 5.478,
+        "correct": true,
+        "at_s": 89.478
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.503,
+        "correct": true,
+        "at_s": 100.003
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.536,
+        "correct": true,
+        "at_s": 114.736
+      }
+    ]
+  },
+  "v3-clean-a": {
+    "on_time": 3,
+    "total": 5,
+    "late": 2,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.999,
+    "max_s": 13.074,
+    "median_inference_ms": 411.8,
+    "cues": {
+      "next_block": 5
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 0.923,
+        "correct": true,
+        "at_s": 23.923
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 1.999,
+        "correct": true,
+        "at_s": 42.249
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 1.389,
+        "correct": true,
+        "at_s": 57.939
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 13.074,
+        "correct": true,
+        "at_s": 102.424
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.278,
+        "correct": true,
+        "at_s": 114.178
+      }
+    ]
+  },
+  "v3-clean-b": {
+    "on_time": 2,
+    "total": 4,
+    "late": 1,
+    "missed": 1,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.414,
+    "max_s": 2.685,
+    "median_inference_ms": 418.9,
+    "cues": {
+      "next_block": 3
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 2.685,
+        "correct": true,
+        "at_s": 86.685
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.414,
+        "correct": true,
+        "at_s": 99.914
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.082,
+        "correct": true,
+        "at_s": 114.282
+      }
+    ]
+  },
+  "v3-clean": {
+    "on_time": 5,
+    "total": 9,
+    "late": 3,
+    "missed": 1,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.707,
+    "max_s": 13.074,
+    "median_inference_ms": 415.1,
+    "cues": {
+      "next_block": 8
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 0.923,
+        "correct": true,
+        "at_s": 23.923
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 1.999,
+        "correct": true,
+        "at_s": 42.249
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 1.389,
+        "correct": true,
+        "at_s": 57.939
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 13.074,
+        "correct": true,
+        "at_s": 102.424
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.278,
+        "correct": true,
+        "at_s": 114.178
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 2.685,
+        "correct": true,
+        "at_s": 86.685
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.414,
+        "correct": true,
+        "at_s": 99.914
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.082,
+        "correct": true,
+        "at_s": 114.282
+      }
+    ]
+  },
+  "duet-clean-a": {
+    "on_time": 2,
+    "total": 5,
+    "late": 3,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 3.801,
+    "max_s": 13.247,
+    "median_inference_ms": 429.8,
+    "cues": {
+      "next_block": 5
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 0.859,
+        "correct": true,
+        "at_s": 23.859
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 3.801,
+        "correct": true,
+        "at_s": 44.051
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 1.123,
+        "correct": true,
+        "at_s": 57.673
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 13.247,
+        "correct": true,
+        "at_s": 102.597
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.143,
+        "correct": true,
+        "at_s": 114.043
+      }
+    ]
+  },
+  "duet-clean-b": {
+    "on_time": 2,
+    "total": 4,
+    "late": 2,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.794,
+    "max_s": 7.518,
+    "median_inference_ms": 449.3,
+    "cues": {
+      "sung_opening": 1,
+      "next_block": 3
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0453-01",
+        "cue": "sung_opening",
+        "delay_s": 2.091,
+        "correct": true,
+        "at_s": 70.741
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 7.518,
+        "correct": true,
+        "at_s": 91.518
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.42,
+        "correct": true,
+        "at_s": 99.92
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.498,
+        "correct": true,
+        "at_s": 114.698
+      }
+    ]
+  },
+  "duet-clean": {
+    "on_time": 4,
+    "total": 9,
+    "late": 5,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 2.091,
+    "max_s": 13.247,
+    "median_inference_ms": 437.8,
+    "cues": {
+      "next_block": 8,
+      "sung_opening": 1
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 0.859,
+        "correct": true,
+        "at_s": 23.859
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 3.801,
+        "correct": true,
+        "at_s": 44.051
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 1.123,
+        "correct": true,
+        "at_s": 57.673
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 13.247,
+        "correct": true,
+        "at_s": 102.597
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.143,
+        "correct": true,
+        "at_s": 114.043
+      },
+      {
+        "block": "ayodhya-p0453-01",
+        "cue": "sung_opening",
+        "delay_s": 2.091,
+        "correct": true,
+        "at_s": 70.741
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 7.518,
+        "correct": true,
+        "at_s": 91.518
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.42,
+        "correct": true,
+        "at_s": 99.92
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.498,
+        "correct": true,
+        "at_s": 114.698
+      }
+    ]
+  },
+  "sensitive-clean-a": {
+    "on_time": 2,
+    "total": 5,
+    "late": 3,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 2.11,
+    "max_s": 9.093,
+    "median_inference_ms": 448.8,
+    "cues": {
+      "next_block": 5
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 0.84,
+        "correct": true,
+        "at_s": 23.84
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 2.11,
+        "correct": true,
+        "at_s": 42.36
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 1.204,
+        "correct": true,
+        "at_s": 57.754
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 3.006,
+        "correct": true,
+        "at_s": 92.356
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.093,
+        "correct": true,
+        "at_s": 113.993
+      }
+    ]
+  },
+  "sensitive-clean-b": {
+    "on_time": 2,
+    "total": 4,
+    "late": 1,
+    "missed": 1,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.88,
+    "max_s": 2.443,
+    "median_inference_ms": 478.1,
+    "cues": {
+      "next_block": 3
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 2.443,
+        "correct": true,
+        "at_s": 86.443
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.88,
+        "correct": true,
+        "at_s": 100.38
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.581,
+        "correct": true,
+        "at_s": 114.781
+      }
+    ]
+  },
+  "sensitive-clean": {
+    "on_time": 4,
+    "total": 9,
+    "late": 4,
+    "missed": 1,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.995,
+    "max_s": 9.093,
+    "median_inference_ms": 456.2,
+    "cues": {
+      "next_block": 8
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 0.84,
+        "correct": true,
+        "at_s": 23.84
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 2.11,
+        "correct": true,
+        "at_s": 42.36
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 1.204,
+        "correct": true,
+        "at_s": 57.754
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 3.006,
+        "correct": true,
+        "at_s": 92.356
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.093,
+        "correct": true,
+        "at_s": 113.993
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 2.443,
+        "correct": true,
+        "at_s": 86.443
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.88,
+        "correct": true,
+        "at_s": 100.38
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.581,
+        "correct": true,
+        "at_s": 114.781
+      }
+    ]
+  },
+  "v3-light-a": {
+    "on_time": 3,
+    "total": 5,
+    "late": 2,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.684,
+    "max_s": 13.218,
+    "median_inference_ms": 477.1,
+    "cues": {
+      "next_block": 5
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 1.243,
+        "correct": true,
+        "at_s": 24.243
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 1.684,
+        "correct": true,
+        "at_s": 41.934
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 0.805,
+        "correct": true,
+        "at_s": 57.355
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 13.218,
+        "correct": true,
+        "at_s": 102.568
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.372,
+        "correct": true,
+        "at_s": 114.272
+      }
+    ]
+  },
+  "v3-light-b": {
+    "on_time": 2,
+    "total": 4,
+    "late": 2,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 3.05,
+    "max_s": 6.829,
+    "median_inference_ms": 457.4,
+    "cues": {
+      "next_block": 4
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0453-01",
+        "cue": "next_block",
+        "delay_s": 6.829,
+        "correct": true,
+        "at_s": 75.479
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 4.522,
+        "correct": true,
+        "at_s": 88.522
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.334,
+        "correct": true,
+        "at_s": 99.834
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.579,
+        "correct": true,
+        "at_s": 114.779
+      }
+    ]
+  },
+  "v3-light": {
+    "on_time": 5,
+    "total": 9,
+    "late": 4,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.684,
+    "max_s": 13.218,
+    "median_inference_ms": 467.5,
+    "cues": {
+      "next_block": 9
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 1.243,
+        "correct": true,
+        "at_s": 24.243
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 1.684,
+        "correct": true,
+        "at_s": 41.934
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 0.805,
+        "correct": true,
+        "at_s": 57.355
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 13.218,
+        "correct": true,
+        "at_s": 102.568
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.372,
+        "correct": true,
+        "at_s": 114.272
+      },
+      {
+        "block": "ayodhya-p0453-01",
+        "cue": "next_block",
+        "delay_s": 6.829,
+        "correct": true,
+        "at_s": 75.479
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 4.522,
+        "correct": true,
+        "at_s": 88.522
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.334,
+        "correct": true,
+        "at_s": 99.834
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.579,
+        "correct": true,
+        "at_s": 114.779
+      }
+    ]
+  },
+  "v3-medium-a": {
+    "on_time": 2,
+    "total": 5,
+    "late": 3,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 3.725,
+    "max_s": 13.351,
+    "median_inference_ms": 497.3,
+    "cues": {
+      "next_block": 5
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 1.338,
+        "correct": true,
+        "at_s": 24.338
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 3.725,
+        "correct": true,
+        "at_s": 43.975
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 1.53,
+        "correct": true,
+        "at_s": 58.08
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 13.351,
+        "correct": true,
+        "at_s": 102.701
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.23,
+        "correct": true,
+        "at_s": 114.13
+      }
+    ]
+  },
+  "v3-medium-b": {
+    "on_time": 2,
+    "total": 4,
+    "late": 1,
+    "missed": 1,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.64,
+    "max_s": 4.549,
+    "median_inference_ms": 471.3,
+    "cues": {
+      "next_block": 3
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 4.549,
+        "correct": true,
+        "at_s": 88.549
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.64,
+        "correct": true,
+        "at_s": 100.14
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.4,
+        "correct": true,
+        "at_s": 114.6
+      }
+    ]
+  },
+  "v3-medium": {
+    "on_time": 4,
+    "total": 9,
+    "late": 4,
+    "missed": 1,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 2.683,
+    "max_s": 13.351,
+    "median_inference_ms": 481.2,
+    "cues": {
+      "next_block": 8
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 1.338,
+        "correct": true,
+        "at_s": 24.338
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 3.725,
+        "correct": true,
+        "at_s": 43.975
+      },
+      {
+        "block": "ayodhya-p0451-01",
+        "cue": "next_block",
+        "delay_s": 1.53,
+        "correct": true,
+        "at_s": 58.08
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 13.351,
+        "correct": true,
+        "at_s": 102.701
+      },
+      {
+        "block": "ayodhya-p0451-03",
+        "cue": "next_block",
+        "delay_s": 9.23,
+        "correct": true,
+        "at_s": 114.13
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 4.549,
+        "correct": true,
+        "at_s": 88.549
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.64,
+        "correct": true,
+        "at_s": 100.14
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.4,
+        "correct": true,
+        "at_s": 114.6
+      }
+    ]
+  },
+  "v3-strong-a": {
+    "on_time": 1,
+    "total": 5,
+    "late": 1,
+    "missed": 3,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 6.858,
+    "max_s": 12.815,
+    "median_inference_ms": 438.0,
+    "cues": {
+      "next_block": 2
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 0.901,
+        "correct": true,
+        "at_s": 23.901
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 12.815,
+        "correct": true,
+        "at_s": 102.165
+      }
+    ]
+  },
+  "v3-strong-b": {
+    "on_time": 2,
+    "total": 4,
+    "late": 1,
+    "missed": 1,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.719,
+    "max_s": 5.34,
+    "median_inference_ms": 420.4,
+    "cues": {
+      "next_block": 3
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 5.34,
+        "correct": true,
+        "at_s": 89.34
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.719,
+        "correct": true,
+        "at_s": 100.219
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.676,
+        "correct": true,
+        "at_s": 114.876
+      }
+    ]
+  },
+  "v3-strong": {
+    "on_time": 3,
+    "total": 9,
+    "late": 2,
+    "missed": 4,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 1.719,
+    "max_s": 12.815,
+    "median_inference_ms": 428.4,
+    "cues": {
+      "next_block": 5
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "next_block",
+        "delay_s": 0.901,
+        "correct": true,
+        "at_s": 23.901
+      },
+      {
+        "block": "ayodhya-p0451-02",
+        "cue": "next_block",
+        "delay_s": 12.815,
+        "correct": true,
+        "at_s": 102.165
+      },
+      {
+        "block": "ayodhya-p0453-02",
+        "cue": "next_block",
+        "delay_s": 5.34,
+        "correct": true,
+        "at_s": 89.34
+      },
+      {
+        "block": "ayodhya-p0453-03",
+        "cue": "next_block",
+        "delay_s": 1.719,
+        "correct": true,
+        "at_s": 100.219
+      },
+      {
+        "block": "ayodhya-p0453-04",
+        "cue": "next_block",
+        "delay_s": 1.676,
+        "correct": true,
+        "at_s": 114.876
+      }
+    ]
+  },
+  "duet-group": {
+    "on_time": 0,
+    "total": 3,
+    "late": 0,
+    "missed": 3,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": null,
+    "max_s": null,
+    "median_inference_ms": 454.8,
+    "cues": {},
+    "moves": []
+  },
+  "muted-first": {
+    "on_time": 0,
+    "total": 2,
+    "late": 1,
+    "missed": 1,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 12.63,
+    "max_s": 12.63,
+    "median_inference_ms": 383.8,
+    "cues": {
+      "next_block": 1
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 12.63,
+        "correct": true,
+        "at_s": 52.88
+      }
+    ]
+  },
+  "muted-second": {
+    "on_time": 1,
+    "total": 2,
+    "late": 1,
+    "missed": 0,
+    "false": 0,
+    "early": 0,
+    "half_second": 0,
+    "from_300_to_500_ms": 0,
+    "median_s": 3.951,
+    "max_s": 6.512,
+    "median_inference_ms": 396.3,
+    "cues": {
+      "return_after_gap": 1,
+      "next_block": 1
+    },
+    "moves": [
+      {
+        "block": "ayodhya-p0450-05",
+        "cue": "return_after_gap",
+        "delay_s": 1.389,
+        "correct": true,
+        "at_s": 24.389
+      },
+      {
+        "block": "ayodhya-p0450-06",
+        "cue": "next_block",
+        "delay_s": 6.512,
+        "correct": true,
+        "at_s": 46.762
+      }
+    ]
+  }
+}

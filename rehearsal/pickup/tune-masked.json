@@ -1,0 +1,180 @@
+[
+  {
+    "take": "A",
+    "mark": 23.0,
+    "mode": "aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 23.0,
+    "mode": "aggressive",
+    "gain": 0.13118,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 23.0,
+    "mode": "very_aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 23.0,
+    "mode": "very_aggressive",
+    "gain": 0.13118,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 40.25,
+    "mode": "aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 40.25,
+    "mode": "aggressive",
+    "gain": 0.15991,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 40.25,
+    "mode": "very_aggressive",
+    "gain": 1,
+    "cue": "tune_return",
+    "audio_offset": 0.45,
+    "level": 420
+  },
+  {
+    "take": "A",
+    "mark": 40.25,
+    "mode": "very_aggressive",
+    "gain": 0.15991,
+    "cue": "tune_return",
+    "audio_offset": 0.45,
+    "level": 67
+  },
+  {
+    "take": "A",
+    "mark": 104.9,
+    "mode": "aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 104.9,
+    "mode": "aggressive",
+    "gain": 0.18213,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 104.9,
+    "mode": "very_aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "A",
+    "mark": 104.9,
+    "mode": "very_aggressive",
+    "gain": 0.18213,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 68.65,
+    "mode": "aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 68.65,
+    "mode": "aggressive",
+    "gain": 0.00947,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 68.65,
+    "mode": "very_aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 68.65,
+    "mode": "very_aggressive",
+    "gain": 0.00947,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 84,
+    "mode": "aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 84,
+    "mode": "aggressive",
+    "gain": 0.01099,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 84,
+    "mode": "very_aggressive",
+    "gain": 1,
+    "cue": "tune_return",
+    "audio_offset": 0.5,
+    "level": 6518
+  },
+  {
+    "take": "B",
+    "mark": 84,
+    "mode": "very_aggressive",
+    "gain": 0.01099,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 98.5,
+    "mode": "aggressive",
+    "gain": 1,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 98.5,
+    "mode": "aggressive",
+    "gain": 0.00688,
+    "cue": null
+  },
+  {
+    "take": "B",
+    "mark": 98.5,
+    "mode": "very_aggressive",
+    "gain": 1,
+    "cue": "tune_return",
+    "audio_offset": 1.0,
+    "level": 9230
+  },
+  {
+    "take": "B",
+    "mark": 98.5,
+    "mode": "very_aggressive",
+    "gain": 0.00688,
+    "cue": "tune_return",
+    "audio_offset": 1.0,
+    "level": 63
+  }
+]

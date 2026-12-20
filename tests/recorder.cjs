@@ -1,0 +1,103 @@
+const { chromium }=require("playwright");
+const {spawn}=require("node:child_process");
+const {createInterface}=require("node:readline");
+const assert=require("node:assert/strict");
+
+async function run(){
+ const server=spawn(".venv-audio/Scripts/python.exe",["-u","tests/test_recorder.py","--browser"],{stdio:["pipe","pipe","inherit"]});
+ let browser;
+ try{
+  const port=(await createInterface({input:server.stdout})[Symbol.asyncIterator]().next()).value;
+  const url="http://127.0.0.1:"+port;
+  browser=await chromium.launch({channel:"msedge",headless:true,args:["--mute-audio"]});
+  const p=await browser.newPage({viewport:{width:1366,height:768}});
+  p.setDefaultTimeout(7000);
+  const issues=[];
+  p.on("pageerror",e=>issues.push(String(e)));
+  p.on("request",r=>{if(!r.url().startsWith(url+"/")&&!r.url().startsWith("data:"))issues.push(r.url());});
+  p.on("console",e=>{if(e.type()==="error")issues.push(e.text());});
+  const shot=async name=>p.screenshot({path:"tmp/recorder-"+name+".png",fullPage:true});
+  const wait=async s=>p.waitForSelector(s);
+  const click=async s=>p.locator(s).click();
+  const ready=async()=>p.waitForFunction(()=>!document.querySelector("#start").disabled);
+  await p.goto(url);
+  await wait("#k9");
+  await p.evaluate(()=>document.fonts.ready);
+  assert.equal(await p.inputValue("#k9"),"0");
+  await shot("home");
+  await click("#test");
+  await p.waitForFunction(()=>document.querySelector("#roomValue").textContent.includes("dB"));
+  await click("#stop");
+  await ready();
+  assert.equal(await p.innerText("#count"),"0");
+  assert.equal(await p.innerText("#title"),"सुन्दरकाण्ड");
+  assert.equal(await p.innerText("#step"),"1 of 15");
+  assert.equal(await p.locator("#plans button").count(),2);
+  for(let n=1;n<15;n++){
+    await click("#next");
+    assert.equal(await p.isVisible("#refrain"),(n+1)%5===0);
+    if((n+1)%5===0) assert((await p.innerText("#refrain")).includes("मंगल भवन"));
+  }
+  assert((await p.innerText("#lines")).includes("६॥"));
+  await click("#start");
+  await wait("#stop");
+  assert.equal(await p.innerText("#step"),"1 of 15");
+  const pdf=await p.request.get(url+"/Sundarkand.pdf");
+  assert.equal(pdf.headers()["content-type"],"application/pdf");
+  assert.equal((await pdf.body()).subarray(0,4).toString(),"%PDF");
+  await p.waitForFunction(()=>document.querySelector("#time").textContent!=="00:00");
+  await p.keyboard.press("ArrowRight");
+  await p.waitForFunction(()=>document.querySelector("#step").textContent==="2 of 15");
+  await click("summary");
+  await p.fill("#singers","Two groups");
+  await p.fill("#comments","extra राम");
+  await p.keyboard.press("ArrowLeft");
+  assert.equal(await p.innerText("#step"),"2 of 15");
+  await p.selectOption("#noise",{label:"Tabla and bells"});
+  await p.waitForFunction(()=>document.querySelector("#savedNote").textContent==="Saved locally");
+  await shot("live");
+  await click("#stop");
+  await wait("#review");
+  await p.waitForFunction(()=>document.querySelectorAll("audio").length===2&&Array.from(document.querySelectorAll("audio")).every(a=>a.duration>0));
+  await p.evaluate(async()=>{const a=document.querySelector("audio");a.currentTime=.1;await a.play();a.pause();});
+  await p.fill("#actual","Swapped lead after the second line");
+  assert.equal(await p.isChecked("#addMixes"),false);
+  await p.selectOption("#noise",{label:"Room noise only"});
+  assert.equal(await p.isChecked("#addMixes"),true);
+  await click("#submit");
+  await wait("#continue");
+  await wait("#version");
+  for(const level of ["light","medium","strong",""]){
+    await p.selectOption("#version",level);
+    await p.waitForFunction(l=>Array.from(document.querySelectorAll("audio")).every(a=>a.currentSrc.endsWith(a.dataset.feed+(l?"-"+l:"")+".wav")&&a.duration>0),level);
+  }
+  await shot("review");
+  await click("#continue");
+  await wait("#start");
+  await p.reload();
+  await wait("#k9");
+  await click("#library");
+  await click("#list button");
+  assert.equal(await p.inputValue("#actual"),"Swapped lead after the second line");
+  assert.equal(await p.inputValue("#comments"),"extra राम");
+  assert.equal(await p.inputValue("#noise"),"Room noise only");
+  await wait("#version");
+  await click("#back");
+  await click("#plans button:last-child");
+  await p.selectOption("#k9","");
+  await click("#start");
+  await wait("#stop");
+  await p.waitForTimeout(600);
+  await click("#stop");
+  await wait("#review");
+  assert.equal(await p.isChecked("#addMixes"),true);
+  assert.equal(await p.locator("#players audio").count(),1);
+  await click("#back");
+  await p.setViewportSize({width:390,height:844});
+  await shot("small");
+  assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+  assert.deepEqual(issues,[]);
+  console.log("Passed dual-input test, recording, cue selection, local notes, playback, submission, reload, single input and narrow layout");
+ }finally{if(browser)await browser.close();server.stdin.end("end\n");}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

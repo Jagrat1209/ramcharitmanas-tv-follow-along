@@ -1,0 +1,20 @@
+{
+  "combined": {
+    "checks": 102,
+    "preferred": 102,
+    "switches": 0,
+    "exceptions": []
+  },
+  "drop": {
+    "checks": 102,
+    "preferred": 102,
+    "switches": 5,
+    "exceptions": []
+  },
+  "three": {
+    "checks": 102,
+    "preferred": 102,
+    "switches": 5,
+    "exceptions": []
+  }
+}

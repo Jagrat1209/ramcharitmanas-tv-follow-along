@@ -1,0 +1,53 @@
+# Live data and private rehearsal material
+position*.json
+*.jsonl
+*.log
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.webm
+*.ogg
+*.mp4
+*.aac
+*.pcm
+*.opus
+*.part
+*.npy
+*.npz
+**/rehearsal/**/*.png
+**/rehearsal/**/*-run.txt
+*.tmp
+/test data/
+**/rehearsal/takes/
+**/rehearsal/reader-b/
+**/rehearsal/second-challenge/
+**/rehearsal/**/*.json
+!**/rehearsal/reader-a/first-doha.marks.json
+!**/rehearsal/reader-a/doha-01-refrain-hold.marks.json
+!/rehearsal/pickup/*.json
+
+# Local installations and build artifacts
+.venv*/
+venv/
+audio-tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+tmp/
+.env*
+*.pem
+*.key
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+/.agents/
+/V1.4.2 Manual/
+/versions/*
+!/versions/paath-v2/
+*.zip
+!book-ink.zip
+/output/*
+!/output/pdf/
