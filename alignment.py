@@ -491,6 +491,15 @@ def resumed_opening(np, window, starts, evidence, following, rivals):
     return score
 
 
+def model_threads():
+    """CPU threads for the Hindi model; set PAATH_MODEL_THREADS to tune on the event PC."""
+    try:
+        chosen = int(os.environ.get("PAATH_MODEL_THREADS", ""))
+    except ValueError:
+        chosen = 0
+    return chosen if chosen > 0 else min(8, os.cpu_count() or 4)
+
+
 class HindiAlignment:
     name = "IndicWav2Vec Hindi CTC · V3"
     window_seconds = 1.6
@@ -532,8 +541,13 @@ class HindiAlignment:
             self.np = np
             self.prepare_vocabulary(np)
             options = ort.SessionOptions()
-            options.intra_op_num_threads = min(8, os.cpu_count() or 4)
+            options.intra_op_num_threads = model_threads()
             options.inter_op_num_threads = 1
+            # By default ONNX Runtime's worker threads keep spinning at full
+            # speed between analyses. Over a 24-hour Paath that is wasted heat
+            # and fan noise for almost no speed gain, so let them sleep.
+            options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+            options.add_session_config_entry("session.inter_op.allow_spinning", "0")
             self.session = ort.InferenceSession(str(self.directory / "model_quantized.onnx"),
                                                sess_options=options, providers=["CPUExecutionProvider"])
         except Exception as error:

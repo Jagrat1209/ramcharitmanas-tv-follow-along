@@ -183,4 +183,18 @@ async function follow() {
   }
 }
 
+// Backup to the server's keep-awake: ask the browser to keep this screen on.
+// The browser releases the lock whenever the tab is hidden, so take it again
+// each time the TV page becomes visible.
+async function holdScreen() {
+  if (!navigator.wakeLock || document.visibilityState !== "visible") return;
+  try {
+    await navigator.wakeLock.request("screen");
+  } catch {
+    // Unsupported or refused (e.g. battery saver). The server request still applies.
+  }
+}
+document.addEventListener("visibilitychange", holdScreen);
+holdScreen();
+
 follow();

@@ -27,14 +27,21 @@ def sounddevice():
         raise AudioError("Windows audio input is unavailable. Install sounddevice with the Python used to run Paath.") from error
 
 
+# Guards PortAudio's device list. Deliberately separate from the recital lock:
+# Windows can take seconds to enumerate (or hang on a bad driver), and that must
+# never block the arrow keys or the TV.
+device_lock = threading.Lock()
+open_streams = 0  # Microphones currently open; changed under device_lock.
+
+
 def input_devices(refresh=False):
     audio = sounddevice()
     try:
-        with windows_audio_thread():
-            # PortAudio caches its device list. The caller allows a refresh
-            # only after the old capture thread has completely stopped.
+        with device_lock, windows_audio_thread():
+            # PortAudio caches its device list. Re-reading it means restarting
+            # PortAudio, which is only safe with no stream open.
             if sys.platform == "win32":
-                if refresh and audio._initialized:
+                if refresh and audio._initialized and open_streams == 0:
                     audio._terminate()
                 if not audio._initialized:
                     audio._initialize()
@@ -78,6 +85,11 @@ class Microphone:
         self.started = time.monotonic()
         self.last_dropout = 0
         self.stream = None
+        with device_lock:
+            self._open(device)
+
+    def _open(self, device):
+        global open_streams
         try:
             info = self.audio.query_devices(device, "input")
             self.rate = round(info["default_samplerate"])
@@ -93,6 +105,7 @@ class Microphone:
                 blocksize=round(self.rate * 0.04), callback=self.callback,
             )
             self.stream.start()
+            open_streams += 1
         except (ValueError, self.audio.PortAudioError) as error:
             if self.stream is not None:
                 self.stream.close()
@@ -128,7 +141,10 @@ class Microphone:
         return self
 
     def __exit__(self, *_):
-        self.stream.close()
+        global open_streams
+        with device_lock:
+            self.stream.close()
+            open_streams -= 1
 
 
 class LiveSuggest:

@@ -1,0 +1,37 @@
+# Ramcharitmanas TV follow-along: everything needed to run it on the event PC.
+#
+# Python: 64-bit Python 3.14 for Windows (python.org), "Add to PATH" ticked.
+#
+# MANUAL MODE (arrow keys, TV, phone remote) needs nothing from this file.
+# It uses only the Python standard library.
+#
+# MICROPHONE MODE (Suggest / Auto) needs the packages below. Install them with:
+#   py -3.14 -m venv .venv-audio
+#   .venv-audio\Scripts\python.exe -m pip install -r requirements.txt
+# The launchers use .venv-audio automatically when it exists.
+
+numpy==2.5.5          # audio maths
+onnxruntime==1.32.0   # runs the Hindi speech model on the CPU
+sounddevice==0.5.5    # reads Windows microphones (bundles PortAudio)
+
+# ---------------------------------------------------------------------------
+# NOT installed by pip. Download these files as well:
+#
+# 1. Hindi speech model (required for microphone mode), about 317 MB, into
+#    audio-tools\indic-hi\ :
+#      vocab.json, preprocessor_config.json, config.json, model_quantized.onnx
+#    from https://huggingface.co/onnx-community/indicwav2vec-hindi-ONNX
+#    (pinned revision abfc14a6a5bc18d8757ec27d2dc03fe4e322b984).
+#    model_quantized.onnx SHA-256:
+#      6f4a307666a9bb7abb5193a899c19d1d9ad4051271c73b5b455cfefd99038b14
+#    README.md has a PowerShell snippet that downloads and checks them.
+#
+# 2. Whisper (optional, experimental for singing): whisper.cpp v1.8.3
+#    Windows build into audio-tools\whisper\ and ggml-base-q5_1.bin into
+#    audio-tools\. See README.md.
+#
+# ---------------------------------------------------------------------------
+# Developer-only extras (not needed at the event):
+#   reportlab   - regenerates the printed reading sheets (recorder/reading_sheet.py)
+#   vosk        - old speech experiment (rehearsal/previous-year/check_vosk.py)
+#   Node.js + Playwright + Microsoft Edge - browser tests in tests/*.cjs

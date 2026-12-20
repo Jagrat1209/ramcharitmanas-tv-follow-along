@@ -29,6 +29,7 @@ from audio_sync import Matcher, SYNC_FORMS
 from live_suggest import LiveSuggest, input_devices
 from mic_bank import selected_devices
 from phone_access import PHONE_PORT, PhoneAccess, PhoneError, make_qr_svg
+from windows_host import allow_sleep, disable_quick_edit, keep_awake
 
 
 ROOT = Path(__file__).resolve().parent
@@ -303,9 +304,24 @@ class Recital:
                 self.engines[key] = engine
         return engine
 
-    def update_suggest(self, command, phone=False):
+    def refresh_inputs(self):
+        """Re-read Windows inputs without holding the recital lock."""
         with self.lock:
-            action = command.get("action")
+            if self.lab and self.lab.status()["status"] in ("running", "stopping"):
+                raise ValueError("Finish or cancel the recording test before starting Suggest.")
+            if self.suggest.worker and self.suggest.worker.is_alive():
+                raise ValueError("Stop listening and wait for the input to close before refreshing.")
+        return input_devices(refresh=True)
+
+    def update_suggest(self, command, phone=False):
+        action = command.get("action")
+        if action == "refresh-inputs":
+            return self.refresh_inputs()
+        # Resolve the chosen microphones before taking the recital lock, since
+        # listing Windows inputs can be slow.
+        device = (selected_devices(command, input_devices)
+                  if action in ("start", "auto", "test-input") else None)
+        with self.lock:
             live = self.suggest
             if phone and (action not in ("start","auto","test-input","stop","refresh-inputs",
                                          "mode","switch","accept","choose","fallback") or command.get("engine")=="recording"
@@ -390,16 +406,11 @@ class Recital:
                 engine = command.get("engine")
                 if engine is not None and (not isinstance(engine, str) or engine not in self.engines):
                     raise ValueError("Choose a local recognizer.")
-                device = selected_devices(command, input_devices)
                 self.suggest.start(device, command.get("revision"), self.live_engine(engine),
                                    auto=command["action"] == "auto", test_input=command["action"] == "test-input")
                 live.profile = engine
                 live.setup = dict(id=live.revision, name=command.get("input_name"),
                                   host=command.get("input_host"), device=device)
-            elif command.get("action") == "refresh-inputs":
-                if self.suggest.worker and self.suggest.worker.is_alive():
-                    raise ValueError("Stop listening and wait for the input to close before refreshing.")
-                return input_devices(refresh=True)
             elif command.get("action") == "stop":
                 self.suggest.stop()
             else:
@@ -538,9 +549,7 @@ class PaathHandler(BaseHTTPRequestHandler):
                 self.json_reply({"error": "The selected rehearsal is unavailable."}, 404)
         elif url.path == "/api/suggest/inputs":
             try:
-                with recital.lock:
-                    inputs = input_devices()
-                self.json_reply(inputs)
+                self.json_reply(input_devices())
             except AudioError as error:
                 self.json_reply({"error": str(error)}, 503)
         elif url.path == "/api/phone":
@@ -816,6 +825,10 @@ def main():
         print(f"Replay marker:  {url}replay", flush=True)
         print(f"First doha:     {url}listen", flush=True)
         print("Leave this window open during the Paath. Press Ctrl+C to stop.", flush=True)
+        if disable_quick_edit():
+            print("Clicking in this window no longer pauses Paath.", flush=True)
+        if keep_awake():
+            print("This PC will stay awake with the screen on while Paath runs.", flush=True)
         if args.open_browser:
             open_operator(open_url)
         try:
@@ -823,6 +836,7 @@ def main():
         except KeyboardInterrupt:
             print("\nPaath stopped. The last position is saved.")
         finally:
+            allow_sleep()
             server.phone_access.stop()
             if server.recital.lab:
                 server.recital.lab.cancel.set()
