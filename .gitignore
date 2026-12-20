@@ -51,3 +51,7 @@ Thumbs.db
 !book-ink.zip
 /output/*
 !/output/pdf/
+
+# Training clips from the live Paath are meant to be committed (see training_clips.py)
+!/training-data/**/*.wav
+!/training-data/**/*.jsonl

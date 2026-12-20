@@ -17,7 +17,15 @@ from audio_sync import HOP_SECONDS, MAX_RESULT_AGE, WINDOW_SECONDS, Match
 from rehearsal_player import PracticeInput
 from mic_bank import MicBank
 from reply_cue import ReplyTracker
-from reading_track import ReadingPace
+import os
+from pathlib import Path
+
+import numpy as np
+
+from alignment import mono_samples
+from reading_track import ReadingPace, line_ranges
+from training_clips import Recorder, enabled as clips_enabled
+from voice_turns import TurnCheck, VoiceTurns
 
 # Pace fallback for Auto (see LiveSuggest.paced_end).
 PACED_GRACE = 1.5      # seconds of singing after the paced highlight reached the end
@@ -87,6 +95,7 @@ class Microphone:
         self.canceled = canceled
         self.lock = threading.Lock()
         self.chunks = deque(maxlen=round(WINDOW_SECONDS * 25) + 2)
+        self.count = 0  # chunks received so far, for take_new()
         self.started = time.monotonic()
         self.last_dropout = 0
         self.stream = None
@@ -128,6 +137,16 @@ class Microphone:
                 self.chunks.clear()
                 self.last_dropout = now
             self.chunks.append((start, start + duration, bytes(data)))
+            self.count += 1
+
+    def take_new(self, after):
+        """Audio received since chunk number `after`: (window or None, new count)."""
+        with self.lock:
+            fresh = min(self.count - after, len(self.chunks))
+            if fresh <= 0:
+                return None, self.count
+            chunks = list(self.chunks)[-fresh:]
+            return AudioWindow(b"".join(c for _, _, c in chunks), self.rate, self.channels, chunks[-1][1]), self.count
 
     def interrupted(self, end):
         """Do not publish a result across an input overflow or device failure."""
@@ -179,6 +198,16 @@ class LiveSuggest:
         self.reading = ReadingPace()
         self.paced_moves = 0    # Auto moves made on pace alone since words were last located
         self.on_change = None  # Recital wakes waiting TV pages through this.
+        # Singer changes: the two singers alternate lines (see voice_turns.py).
+        self.turns = VoiceTurns()
+        self.turn_check = TurnCheck()
+        self.turn_end = None    # (passage id, time) the second singer's line ended
+        self.move_cause = None  # how the next move was made, set just before Auto moves
+        self.starts_cache = {}
+        self.stats = self.new_stats()
+        root = Path(os.environ.get("PAATH_TRAINING_DIR") or Path(__file__).resolve().parent / "training-data")
+        self.recorder = Recorder(root, matcher) if clips_enabled() else None
+        self.passage_id = None
         self.reset(current_id)
         self.status = "manual"
         self.detail = ""
@@ -192,6 +221,18 @@ class LiveSuggest:
 
     # reset(), snapshot(), start() and stop() are called under the recital lock.
     def reset(self, passage_id):
+        old = self.passage_id
+        if old is not None and passage_id != old:
+            cause = self.move_cause or self.manual_cause(old, passage_id)
+            if self.active and not self.is_input_test and not self.is_practice:
+                self.count_passage(old, cause)
+                if self.recorder:
+                    self.recorder.passage(passage_id, cause)
+            self.turn_end = None
+        self.move_cause = None
+        self.doha_hold = None
+        if passage_id != old:
+            self.points, self.voice_heard, self.shown_since = [], False, time.monotonic()
         self.passage_id = passage_id
         self.reading.move_to(passage_id)
         self.revision += 1
@@ -262,6 +303,7 @@ class LiveSuggest:
             "is_practice": self.is_practice,
             "practice_reader": self.practice.reader if self.practice else None,
             "practice_s": self.practice.position() if self.practice else None,
+            "stats": self.stats_view(),
         }
 
     def start(self, device, revision, recognizer=None, practice=False, take=None, auto=False, test_input=False):
@@ -369,6 +411,8 @@ class LiveSuggest:
                 write_event(log, event="input_gap", session=session, at_s=now - origin,
                             passage_id=self.passage_id, revision=revision)
             self.status = status
+            if status == "listening":
+                self.voice_heard = True
             self.note_reading(status, tracking)
             if status in ("interrupted","refrain"):
                 self.last_heard = self.last_estimate = None
@@ -416,10 +460,16 @@ class LiveSuggest:
             melody = match.cue.startswith("tune_")
             estimated = melody or match.cue in ("estimated","reply_estimate","paced_end","timed_end","chaupai_end",
                                                 "highlight_end")
+            if self.auto and self.held_after_doha(match, now):
+                return
             if self.auto and self.advance:
-                paced = match.cue == "highlight_end"
+                paced = match.cue in ("highlight_end", "turn_end")
                 overshoot = self.reading.finished_for(now) * self.reading.speed() if paced else 0
-                if self.advance(match):
+                self.move_cause = {"highlight_end": "auto_pace", "turn_end": "auto_singer"}.get(
+                    match.cue, "auto_estimate" if estimated else "auto_words")
+                moved = self.advance(match)
+                self.move_cause = None
+                if moved:
                     self.paced_moves = self.paced_moves + 1 if paced else 0
                     if paced:
                         # The singers began this चौपाई a moment ago: start the highlight there.
@@ -455,9 +505,10 @@ class LiveSuggest:
         MAX_PACED_MOVES in a row without a recognised word, so a wrong pace
         can never run the TV far ahead. Caller holds the lock.
         """
-        if (not self.timed_fallback or self.reading.pace is None or self.recovery
-                or self.paced_moves >= MAX_PACED_MOVES or self.reading.passage_id != self.passage_id
-                or self.reading.finished_for(now) < PACED_GRACE):
+        turn = self.turn_end is not None and self.turn_end[0] == self.passage_id
+        paced = self.reading.pace is not None and self.reading.finished_for(now) >= PACED_GRACE
+        if (not self.timed_fallback or self.recovery or not (turn or paced)
+                or self.paced_moves >= MAX_PACED_MOVES or self.reading.passage_id != self.passage_id):
             return None
         index = self.matcher.indices.get(self.passage_id)
         if index is None or index + 1 >= len(self.matcher.ids):
@@ -467,7 +518,89 @@ class LiveSuggest:
                 or here.get("kand") != following.get("kand")
                 or self.availability(self.passage_id) != "ready"):
             return None
-        return Match(self.passage_id, self.matcher.ids[index + 1], 0, 0, None, "highlight_end")
+        return Match(self.passage_id, self.matcher.ids[index + 1], 0, 0, None, "turn_end" if turn else "highlight_end")
+
+    def held_after_doha(self, match, now):
+        """After a दोहा the singers add lines that are not in the book, and one
+        of them can sound like the next चौपाई. Move only when the next passage
+        is heard a second time, 0.4–4 s after the first. Caller holds the lock."""
+        if self.matcher.steps[self.passage_id]["form"] != "दोहा":
+            return False
+        held = self.doha_hold
+        if held and held[0] == match.passage_id and 0.4 <= now - held[1] <= 4.0:
+            return False
+        if not held or held[0] != match.passage_id or now - held[1] > 4.0:
+            self.doha_hold = (match.passage_id, now)
+        return True
+
+    @staticmethod
+    def new_stats():
+        return {"since": time.time(), "lines": 0, "lines_detected": 0, "words": 0, "words_detected": 0,
+                "passages": 0, "moves": {}}
+
+    def manual_cause(self, old, new):
+        a, b = self.matcher.indices.get(old), self.matcher.indices.get(new)
+        if a is not None and b is not None and b == a + 1:
+            return "operator_next"
+        if a is not None and b is not None and b == a - 1:
+            return "operator_back"
+        return "operator_jump"
+
+    def count_passage(self, passage_id, cause):
+        """Add the passage just left to the running detection figures. Caller holds the lock."""
+        stats = self.stats
+        stats["moves"][cause] = stats["moves"].get(cause, 0) + 1
+        step = self.matcher.steps.get(passage_id)
+        if (not step or not self.voice_heard or time.monotonic() - self.shown_since < 3
+                or self.matcher.availability(passage_id) != "ready"):
+            return
+        spans, word_spans = line_ranges(step)
+        found = [f for _, f in self.points]
+        near = lambda a, b: any(a - 0.02 <= f <= b + 0.02 for f in found)
+        stats["passages"] += 1
+        stats["lines"] += len(spans)
+        stats["lines_detected"] += sum(near(a, b) for a, b in spans)
+        stats["words"] += len(word_spans)
+        stats["words_detected"] += sum(near(a, b) for a, b in word_spans)
+
+    def stats_view(self):
+        stats = self.stats
+        pct = lambda a, b: round(100 * a / b) if b else None
+        return {**stats, "lines_pct": pct(stats["lines_detected"], stats["lines"]),
+                "words_pct": pct(stats["words_detected"], stats["words"]),
+                "singer_changes": self.turn_check.summary(),
+                "training": self.recorder.summary() if self.recorder else None}
+
+    def line_starts(self, index):
+        if index not in self.starts_cache:
+            ids = self.matcher.ids
+            step = self.matcher.steps[ids[index]] if 0 <= index < len(ids) else {}
+            self.starts_cache[index] = [a for a, _ in line_ranges(step)[0]]
+        return self.starts_cache[index]
+
+    def note_turns(self, turns, now):
+        """Singer changes heard in the audio. Checked against located lines,
+        and used only while reliable. Caller holds the lock."""
+        self.turn_check.settle(now)
+        before = self.reading.revision
+        index = self.matcher.indices.get(self.passage_id)
+        if index is None:
+            return
+        for t in turns:
+            self.turn_check.reported(t, {index - 1: self.line_starts(index - 1), index: self.line_starts(index)})
+            if not (self.turn_check.reliable() and self.active and self.timed_fallback
+                    and self.reading.passage_id == self.passage_id):
+                continue
+            starts = self.line_starts(index)
+            if len(starts) != 2:
+                continue
+            split, shown = starts[1], self.reading.projected(t)
+            if split - 0.3 <= shown < split + 0.12:
+                self.reading.jump(split, t)               # the second singer began line 2
+            elif shown >= max(split + 0.25, 0.75):
+                self.turn_end = (self.passage_id, t)      # line 2 is over: the first singer is back
+        if self.reading.revision != before and self.on_change:
+            self.on_change()
 
     def note_reading(self, status, tracking):
         """Pass located progress, or a pause, to the TV highlight. Caller holds the lock."""
@@ -479,6 +612,13 @@ class LiveSuggest:
             elif getattr(tracking, "reading_at", None) is not None:
                 fraction, located = tracking.reading_progress, tracking.reading_at  # दोहा
         if status == "listening":
+            if located is not None and (not self.points or located > self.points[-1][0]):
+                self.points.append((located, fraction))
+                index = self.matcher.indices.get(self.passage_id)
+                if index is not None:
+                    self.turn_check.located(located, index, fraction)
+                if self.recorder:
+                    self.recorder.located(located, fraction)
             if located is not None and self.reading.hear(fraction, located):
                 self.paced_moves = 0  # words were found in this passage
             else:
@@ -487,6 +627,24 @@ class LiveSuggest:
             self.reading.pause()
         if self.reading.revision != before and self.on_change:
             self.on_change()
+
+    def listen_between_words(self, mic, taken, status, canceled, recording):
+        """Feed the newest audio to the singer-change detector and the clip recorder."""
+        if not hasattr(mic, "take_new"):
+            return taken
+        if taken is None and not isinstance(mic, MicBank):
+            return getattr(mic, "count", 0)
+        window, taken = mic.take_new(taken)
+        if window is None or not window.pcm:
+            return taken
+        samples = mono_samples(np, window)
+        turns = self.turns.feed(samples, window.end)
+        if recording:
+            self.recorder.feed(samples, window.end, status == "listening")
+        with self.lock:
+            if not canceled.is_set():
+                self.note_turns(turns, time.monotonic())
+        return taken
 
     def run(self, device, canceled, practice_start=None, take=None):
         origin = time.monotonic()
@@ -502,6 +660,8 @@ class LiveSuggest:
                 mic = None
                 replies = None
                 stream_revision = None
+                taken = None
+                recording = False
                 source = PracticeInput(self.recognizer, practice_start, take, self.matcher) if practice_start else None
                 if source is None and self.microphone is Microphone:
                     worker.enter_context(windows_audio_thread())
@@ -543,6 +703,12 @@ class LiveSuggest:
                     else:
                         if mic is None:
                             mic = capture.enter_context(self.open_input(device, canceled))
+                            taken = None
+                            if self.recorder and not recording and not self.is_input_test:
+                                with self.lock:
+                                    if not canceled.is_set():
+                                        self.recorder.start(self.passage_id, getattr(mic, "selected", None))
+                                        recording = True
                         window = mic.window(since).trailing(width)
                         if isinstance(mic,MicBank):
                             if (not self.auto and self.profile == "very_aggressive" and self.timed_fallback
@@ -601,6 +767,8 @@ class LiveSuggest:
                             stream_revision = None
                     elif not getattr(getattr(stream,"timing",None),"recent",()) or window.start > since + .25:
                         stream_revision = None
+                    if mic is not None and not source:
+                        taken = self.listen_between_words(mic, taken, status, canceled, recording)
                     if time.monotonic() - window.end > MAX_RESULT_AGE:
                         stream_revision = None
                     if mic is not None and hasattr(mic, "interrupted") and mic.interrupted(window.end):
@@ -623,3 +791,6 @@ class LiveSuggest:
                     self.status = "unavailable"
                     self.detail = (str(error) if isinstance(error, (AudioError, OSError, RuntimeError)) else
                                    f"Audio stopped ({type(error).__name__}). Check the input and restart Suggest.")
+        finally:
+            if self.recorder:
+                self.recorder.stop()

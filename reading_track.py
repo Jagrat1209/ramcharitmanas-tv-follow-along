@@ -158,6 +158,14 @@ class ReadingPace:
             self.revision += 1
         return True
 
+    def jump(self, fraction, at):
+        """A line boundary was heard (the other singer began): move the
+        highlight forward to it, never back."""
+        if fraction <= self.projected(at):
+            return False
+        self.anchor(fraction, at)
+        return True
+
     def pause(self, now=None):
         """Hold the highlight where it is during silence, a refrain or a lost input."""
         if self.paused:
@@ -198,3 +206,23 @@ class ReadingPace:
             "paused": self.paused,
             "heard": self.heard,
         }
+
+
+def line_ranges(step):
+    """Progress ranges [(start, end), ...] of each printed line of a passage,
+    and the word ranges inside each, in the same 0–1 units as the tracker."""
+    lines = step.get("lines") or []
+    groups = [words(PRINTED_NUMBER.sub("", PRINTED_PREFIX.sub("", line))) for line in lines]
+    counts = [[len(consonants(word)) for word in group] for group in groups]
+    total = sum(map(sum, counts))
+    if not total:
+        return [], []
+    spans, word_spans, done = [], [], 0
+    for group in counts:
+        start = done
+        for count in group:
+            if count:
+                word_spans.append((done / total, (done + count) / total))
+            done += count
+        spans.append((start / total, done / total))
+    return spans, word_spans

@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import paath  # noqa: E402
+import live_suggest  # noqa: E402
 from alignment import EVENT_MODES, consonants  # noqa: E402
 from audio_input import AudioWindow  # noqa: E402
 from audio_sync import PRINTED_NUMBER, PRINTED_PREFIX, words  # noqa: E402
@@ -49,6 +50,7 @@ class FileMicrophone:
         self.canceled = canceled
         self.lock = threading.Lock()
         self.chunks = deque(maxlen=102)
+        self.count = 0
         self.stop = threading.Event()
         FileMicrophone.started = self.started = time.monotonic()
         threading.Thread(target=self.play, daemon=True).start()
@@ -64,11 +66,14 @@ class FileMicrophone:
             data = data + bytes(step - len(data))
             with self.lock:
                 self.chunks.append((self.started + n * CHUNK, self.started + (n + 1) * CHUNK, data))
+                self.count += 1
             offset += step
             n += 1
 
     def interrupted(self, end):
         return False
+
+    take_new = live_suggest.Microphone.take_new
 
     def window(self, since):
         with self.lock:
@@ -198,6 +203,16 @@ def main():
 
     with recital.lock:
         live.stop()
+    # Why Auto moved, from the tracker's own log.
+    cues = []
+    try:
+        for line in live.log_path.read_text(encoding="utf-8").splitlines():
+            event = json.loads(line)
+            if event.get("event") == "auto_advance":
+                cues.append({"at_s": round(event["at_s"], 1), "to": event["passage_id"], "cue": event.get("cue"),
+                             "score": event.get("score"), "other": event.get("other_score")})
+    except (OSError, ValueError):
+        pass
 
     # Transitions.
     transitions = []
@@ -258,7 +273,7 @@ def main():
         "transition_detail": transitions,
     }
     if args.out:
-        args.out.write_text(json.dumps({**result, "moves": moves, "samples": samples}, ensure_ascii=False, indent=1),
+        args.out.write_text(json.dumps({**result, "moves": moves, "cues": cues, "samples": samples}, ensure_ascii=False, indent=1),
                             encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "transition_detail"}, ensure_ascii=False))
     for x in transitions:

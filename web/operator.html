@@ -114,6 +114,13 @@
                    aria-describedby="highlight-note" checked disabled>
             <span id="highlight-note" class="phone-status">While listening, the TV colours each word as it is sung.</span>
           </label>
+          <label class="timing-option" id="line-option">
+            <strong>Whole line instead of words</strong>
+            <input type="checkbox" role="switch" id="tv-line" aria-label="Highlight the whole line on TV"
+                   aria-describedby="line-note" disabled>
+            <span id="line-note" class="phone-status">The TV colours the full line being sung (half a दोहा or चौपाई).</span>
+          </label>
+          <p id="detection-stats" class="phone-status" aria-live="polite" hidden></p>
           <div id="tv-key" aria-label="TV tracking symbols" hidden>
             <span><b aria-hidden="true">✓</b>Matched</span>
             <span><b aria-hidden="true">◷</b>Estimated</span>

@@ -241,6 +241,13 @@ function cutAt(marks, fraction) {
   return marks[marks.length - 1][1];
 }
 
+function currentRow(track, fraction) {
+  // The last printed line whose first word the singers have reached.
+  let row = 0;
+  track.forEach((line, index) => { if (fraction >= line.marks[0][0] - 0.005) row = index; });
+  return row;
+}
+
 function unpaint() {
   clearTimeout(paintTimer);
   paintTimer = 0;
@@ -269,13 +276,16 @@ function paint() {
   shown = want < shown - REPEAT ? want : Math.max(shown, want);
   const color = sungColor[verse.dataset.group] || sungColor.chaupai;
   const images = [], sizes = [], positions = [];
-  for (const row of reading.track) {
-    const x = cutAt(row.marks, shown) / 10;
+  // Line mode: colour the whole line being sung (half a दोहा or चौपाई), not word by word.
+  const lineMode = reading.style === "line";
+  const singing = lineMode ? currentRow(reading.track, shown) : -1;
+  reading.track.forEach((row, index) => {
+    const x = lineMode ? (index === singing ? 100 : 0) : cutAt(row.marks, shown) / 10;
     const top = row.y[0] / 1000, height = (row.y[1] - row.y[0]) / 1000;
     images.push(`linear-gradient(to right, ${color} ${x}%, transparent ${x}%)`);
     sizes.push(`100% ${height * 100}%`);
     positions.push(`0 ${height < 1 ? top / (1 - height) * 100 : 0}%`);
-  }
+  });
   ink.style.backgroundImage = images.join(", ");
   ink.style.backgroundSize = sizes.join(", ");
   ink.style.backgroundPosition = positions.join(", ");

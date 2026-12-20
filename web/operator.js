@@ -88,20 +88,51 @@ function applyState(incoming) {
   if (highlight && typeof state.highlight === "boolean" && !highlightPending) {
     highlight.checked = state.highlight;
     highlight.disabled = false;
+    const line = $("tv-line");
+    if (line) {
+      line.checked = state.highlight_style === "line";
+      line.disabled = false;
+    }
   }
+  showStats(state.suggest?.stats);
   controls();
 }
 
+function showStats(stats) {
+  // How much of the Paath the recogniser has followed since Paath started.
+  const note = $("detection-stats");
+  if (!note) return;
+  if (!stats || !stats.lines) {
+    note.hidden = true;
+    return;
+  }
+  const moves = stats.moves || {};
+  const sum = keys => keys.reduce((total, key) => total + (moves[key] || 0), 0);
+  const since = new Date(stats.since * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const turns = stats.singer_changes || {};
+  const singer = turns.reliable ? "in use" : (turns.recent_checked ? `checking (${turns.recent_hits}/${turns.recent_checked} right)` : "learning");
+  const parts = [
+    `Detected since ${since}: ${stats.lines_pct}% of lines (${stats.lines_detected}/${stats.lines}), ${stats.words_pct}% of words.`,
+    `Moves: ${sum(["auto_words", "auto_estimate"])} on heard words, ${sum(["auto_pace", "auto_singer"])} on pace or singer change, ` +
+      `${sum(["operator_next", "operator_jump"])} by operator, ${moves.operator_back || 0} corrected back.`,
+    `Singer change: ${singer}.`,
+  ];
+  if (stats.training) parts.push(`Training clips saved: ${stats.training.clips} (${stats.training.megabytes} MB).`);
+  const text = parts.join(" ");
+  if (note.textContent !== text) note.textContent = text;
+  note.hidden = false;
+}
+
 let highlightPending = false;
-$("tv-highlight")?.addEventListener("change", async event => {
-  const box = event.target;
+async function sendHighlight(box) {
   highlightPending = true;
   box.disabled = true;
   try {
     applyState(await api("/api/suggest", {
       method: "POST",
       headers: { "Content-Type": "application/json", ...(phoneKey ? { "X-Paath-Control-Key": phoneKey } : {}) },
-      body: JSON.stringify({ action: "highlight", enabled: box.checked }),
+      body: JSON.stringify({ action: "highlight", enabled: $("tv-highlight").checked,
+                             style: $("tv-line")?.checked ? "line" : "words" }),
     }));
   } catch (failure) {
     box.checked = !box.checked;
@@ -111,7 +142,9 @@ $("tv-highlight")?.addEventListener("change", async event => {
     box.disabled = false;
     controls();
   }
-});
+}
+$("tv-highlight")?.addEventListener("change", event => sendHighlight(event.target));
+$("tv-line")?.addEventListener("change", event => sendHighlight(event.target));
 
 function showDestination() {
   const chosen = entries.find(entry => entry.current.step_id === passage.value);

@@ -39,7 +39,21 @@ With the charger plugged in, double-click **Prepare PC for Paath.cmd**. Every li
 - If the mic misses words, the colour no longer sticks on one word: it keeps going at the singers' pace. At the end of a चौपाई it moves the TV on by itself (into the next चौपाई or दोहा), at most twice in a row without hearing a word. Keep **Predictive fallback on** for this.
 - After a दोहा / छंद, the extra lines that are not in the book do **not** move the TV. It moves when the next चौपाई's words are heard. If it waits too long, press **→**.
 - If the highlight distracts or looks wrong, untick **Highlight sung words on TV**. Moves are not affected.
+- **Whole line mode**: tick **Whole line instead of words** to colour the full line being sung (half a दोहा / चौपाई) instead of word by word.
+- The operator page (under the highlight switches) now shows **how much is being detected**: % of lines and words heard since Paath started, how the TV moved (heard words / pace or singer change / operator / corrected back), the singer-change status and how many training clips are saved.
+- **Singer change**: the app learns whether it can tell your two singers apart. It shows *learning* → *checking (x/y right)* → *in use*. Only when it is *in use* does a change of singer move the colour to line 2, or (after line 2) move the TV on. It never moves out of a दोहा.
 - Keep someone on the arrow keys. A repeated line can make Auto move early: press **←**.
 
-## 6. If something goes wrong
+## 6. Training clips (saved automatically)
+While Suggest or Auto listens, every passage is saved as a small audio clip with its correct text in `training-data/<date>_<pc>/` (about 1 MB per minute of singing, ~1 GB for 24 h). Nothing to do during the Paath. To turn it off, close Paath, run `set PAATH_TRAINING_CLIPS=0` in that console, then start Paath from the same console.
+
+After the Paath (or at a break), send them through Git in parts, one folder at a time:
+```
+git add training-data
+git commit -m "Training clips from the Paath"
+git push origin Ujjwal
+```
+If the push is too big, add and push one `clips` folder at a time.
+
+## 7. If something goes wrong
 Close the console, run `git checkout <the commit you wrote down>`, then double-click **Launch Paath.cmd** again. The separate **Launch V2 Backup.cmd** is still available.

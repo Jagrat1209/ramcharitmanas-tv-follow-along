@@ -66,6 +66,11 @@ def main():
     parser.add_argument("--start", required=True)
     parser.add_argument("--count", type=int, default=8)
     parser.add_argument("--voice", default="pratham")
+    parser.add_argument("--second-voice", help="sing the second line of each passage in this voice "
+                                               "(two singers alternating)")
+    parser.add_argument("--second-slow", type=float, help="length scale for the second voice")
+    parser.add_argument("--second-pitch", type=float, default=1.0,
+                        help="raise the second voice by this factor (1.1 ≈ a similar but different singer)")
     parser.add_argument("--slow", type=float, default=1.7, help="Piper length scale; 1 is normal speech")
     parser.add_argument("--drop", action="store_true", help="mute 1.5 s of words in passages 2 and 5")
     parser.add_argument("--repeat", action="store_true", help="repeat the last line of passage 3")
@@ -94,6 +99,8 @@ def main():
         raise SystemExit("Choose a start with at least two consecutive चौपाई/दोहा passages.")
 
     speaker = Speaker(args.voice, args.slow, args.seed)
+    second = (Speaker(args.second_voice, args.second_slow or args.slow, args.seed + 1)
+              if args.second_voice else speaker)
     audio, truth = [np.zeros(int(0.8 * RATE), "float32")], {"passages": [], "events": []}
     clock = 0.8
 
@@ -111,7 +118,10 @@ def main():
             silence(4)
         entry = {"passage_id": step["id"], "form": step["form"], "lines": []}
         for index, line in enumerate(step["lines"]):
-            samples = speaker.say(spoken(line))
+            samples = (second if index % 2 else speaker).say(spoken(line))
+            if index % 2 and args.second_pitch != 1.0:
+                positions = np.arange(0, len(samples) - 1, args.second_pitch)
+                samples = np.interp(positions, np.arange(len(samples)), samples).astype("float32")
             if args.drop and number in (2, 5) and index == 0 and len(samples) > 3 * RATE:
                 # Simulate words the recognizer misses: replace 1.5 s with faint hiss.
                 cut = len(samples) // 2

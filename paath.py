@@ -76,6 +76,7 @@ class Recital:
         self.sequence = 0
         self.view_revision = 0  # bumps when a TV setting changes
         self.highlight = True   # live word highlight on the TV while listening
+        self.highlight_style = "words"  # or "line": the whole line being sung
         self.last_tv_seen = None
         self.last_auto_from = None
         self.recovery_note = None
@@ -207,7 +208,7 @@ class Recital:
         track = self.tracks[step["id"]]
         if not track:
             return None
-        return {"step_id": step["id"], "track": track, **live.reading.snapshot()}
+        return {"step_id": step["id"], "track": track, "style": self.highlight_style, **live.reading.snapshot()}
 
     def snapshot(self, operator=False):
         steps, i = self.steps, self.index
@@ -215,6 +216,7 @@ class Recital:
             "version": self.version,
             "cursor": self.cursor(),
             "highlight": self.highlight,
+            "highlight_style": self.highlight_style,
             "reading": self.reading_view(),
             "book_progress": round(i / max(1, len(steps) - 1), 4),
             "coverage": self.coverage,
@@ -358,7 +360,11 @@ class Recital:
             if action == "highlight":
                 if type(command.get("enabled")) is not bool:
                     raise ValueError("Choose on or off for the TV highlight.")
+                style = command.get("style", self.highlight_style)
+                if style not in ("words", "line"):
+                    raise ValueError("Choose words or whole line for the TV highlight.")
                 self.highlight = command["enabled"]
+                self.highlight_style = style
                 self.view_revision += 1
                 self.changed.notify_all()
             elif action == "fallback":

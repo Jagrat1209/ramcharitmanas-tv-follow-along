@@ -111,6 +111,17 @@ class MicBank:
     def interrupted(self, end):
         return self.mics[self.selected].interrupted(end)
 
+    def take_new(self, after):
+        """New audio from the selected input only. `after` is a dict of counts per input."""
+        counts, window = {}, None
+        for role, mic in self.mics.items():
+            if not hasattr(mic, "take_new"):
+                continue
+            got, counts[role] = mic.take_new((after or {}).get(role, mic.count if after is None else 0))
+            if role == self.selected:
+                window = got
+        return window, counts
+
     def fresh(self, since):
         return self.mics[self.selected].window(since)
 
