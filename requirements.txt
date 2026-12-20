@@ -33,5 +33,6 @@ sounddevice==0.5.5    # reads Windows microphones (bundles PortAudio)
 # ---------------------------------------------------------------------------
 # Developer-only extras (not needed at the event):
 #   reportlab   - regenerates the printed reading sheets (recorder/reading_sheet.py)
+#   pillow      - rebuilds word-boxes.json for the TV highlight (tools/build_word_boxes.py)
 #   vosk        - old speech experiment (rehearsal/previous-year/check_vosk.py)
 #   Node.js + Playwright + Microsoft Edge - browser tests in tests/*.cjs

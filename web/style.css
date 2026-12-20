@@ -20,6 +20,9 @@
   --chaupai: #fff;
   --doha: var(--accent);
   --other: #e3d5ee;
+  /* Live highlight of the words already sung, painted over the printed ink. */
+  --sung-chaupai: #ffc83d;
+  --sung-doha: #fff3c4;
   accent-color: var(--accent);
   --devanagari: "Paath Devanagari", "Nirmala UI", Mangal, sans-serif;
   font-family: system-ui, "Segoe UI", var(--devanagari);
@@ -90,6 +93,21 @@ a { color: var(--accent); }
   pointer-events: none;
 }
 #tracking-light svg { display: block; width: 100%; }
+/* How far through the whole Ramcharitmanas the Paath has reached. */
+#book-progress {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: max(3px, 0.45vh);
+  background: rgb(255 255 255 / 0.07);
+  pointer-events: none;
+}
+#book-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  opacity: 0.65;
+}
 #tracking-light path { display: none; stroke: #101010; }
 #tracking-light[data-state="confirmed"] { color: #58dc91; }
 #tracking-light[data-state="estimated"] { color: #ffd34f; }

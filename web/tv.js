@@ -148,6 +148,106 @@ function showPosition(state) {
   if (displayed?.version !== state.version || displayed.current.step_id !== state.current.step_id) render(state);
   displayed = state;
   interrupted = false;
+  bookBar.style.width = `${Math.round((state.book_progress || 0) * 1000) / 10}%`;
+  try {
+    follows(state.reading, state.current.step_id);
+  } catch (error) {
+    // The highlight is optional. Never let it stop the TV from following.
+    console.error(error);
+    unpaint();
+  }
+}
+
+// ----- Live highlight of the sung words --------------------------------------
+// The server sends how far the singers are through the current passage (0–1),
+// how long ago that was heard, and their recent pace. Between updates, and when
+// a few words are missed, the highlight keeps moving at that pace, for at most
+// `hold_after` seconds past the last heard word. It never runs past the end of
+// the passage and only moves back for a real repeat.
+
+const bookBar = document.querySelector("#book-progress span");
+const sungColor = { chaupai: "var(--sung-chaupai)", doha: "var(--sung-doha)" };
+const REPEAT = 0.12;  // a drop larger than this is a repeated line, not jitter
+let reading = null;
+let shown = 0;
+let painted = null;
+let paintTimer = 0;
+
+function follows(incoming, currentId) {
+  if (!incoming || incoming.step_id !== currentId) {
+    reading = null;
+    unpaint();
+    return;
+  }
+  if (reading?.step_id !== incoming.step_id) shown = 0;
+  reading = { ...incoming, base: performance.now() / 1000 - incoming.age };
+  paint();
+}
+
+function target(now) {
+  let fraction = reading.fraction;
+  if (!reading.paused && reading.pace) {
+    const ahead = Math.min(now - reading.base, reading.hold_after);
+    if (ahead > 0) fraction += reading.pace * ahead;
+  }
+  return Math.min(1, fraction);
+}
+
+function cutAt(marks, fraction) {
+  // marks: [[progress, x], ...] in reading order along one printed line.
+  if (fraction <= marks[0][0]) return 0;
+  for (let i = 1; i < marks.length; i++) {
+    const [p1, x1] = marks[i];
+    if (fraction > p1) continue;
+    const [p0, x0] = marks[i - 1];
+    return p1 > p0 ? x0 + (x1 - x0) * (fraction - p0) / (p1 - p0) : x0;
+  }
+  return marks[marks.length - 1][1];
+}
+
+function unpaint() {
+  clearTimeout(paintTimer);
+  paintTimer = 0;
+  if (painted) {
+    for (const name of ["backgroundImage", "backgroundSize", "backgroundPosition", "backgroundRepeat"]) {
+      painted.style[name] = "";
+    }
+  }
+  painted = null;
+}
+
+function paint() {
+  clearTimeout(paintTimer);
+  paintTimer = 0;
+  const verse = reading && readings.get(reading.step_id);
+  const inks = verse ? verse.querySelectorAll(".book-ink") : [];
+  if (inks.length !== 1) {
+    unpaint();
+    return;
+  }
+  const ink = inks[0];
+  if (painted !== ink) unpaint();
+  painted = ink;
+  const now = performance.now() / 1000;
+  const want = target(now);
+  shown = want < shown - REPEAT ? want : Math.max(shown, want);
+  const color = sungColor[verse.dataset.group] || sungColor.chaupai;
+  const images = [], sizes = [], positions = [];
+  for (const row of reading.track) {
+    const x = cutAt(row.marks, shown) / 10;
+    const top = row.y[0] / 1000, height = (row.y[1] - row.y[0]) / 1000;
+    images.push(`linear-gradient(to right, ${color} ${x}%, transparent ${x}%)`);
+    sizes.push(`100% ${height * 100}%`);
+    positions.push(`0 ${height < 1 ? top / (1 - height) * 100 : 0}%`);
+  }
+  ink.style.backgroundImage = images.join(", ");
+  ink.style.backgroundSize = sizes.join(", ");
+  ink.style.backgroundPosition = positions.join(", ");
+  ink.style.backgroundRepeat = "no-repeat";
+  // Keep moving at the singers' pace, about 15 times a second, only while needed.
+  if (!reading.paused && reading.pace && shown < 1 && now - reading.base < reading.hold_after) {
+    paintTimer = setTimeout(() => requestAnimationFrame(paint), 66);
+  }
 }
 
 bindRecitalKeys(async action => {

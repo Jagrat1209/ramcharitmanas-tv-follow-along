@@ -18,6 +18,12 @@ V3.2 can listen to the combined K9 receiver and a room mic at once. Under **Audi
 
 An offline Windows app for following the Paath. The TV displays the original printed blocks from page **१७** through **१०४७**. Suggest and Auto cover **5,859 चौपाई and दोहा blocks** across all seven kāṇḍs, through उत्तरकाण्ड दोहा **१३० (ख)**. The opening invocations, श्लोक, सोरठा and छंद use manual controls. See [text coverage and verification](TEXT%20COVERAGE.md).
 
+## Live word highlight on the TV
+
+While Suggest or Auto is listening, the TV colours the current चौपाई or दोहा word by word as it is sung (gold on चौपाई, cream on दोहा). If a few words are not recognised, the colour keeps moving at the singers' recent pace for up to 4 seconds, then waits. It holds during silence, refrains and lost input, and only moves back when a line is repeated. A thin bar along the bottom of the TV shows how far through the whole book the Paath has reached. Turn the highlight off under **Audio controls → Highlight sung words on TV**. Manual mode shows no highlight.
+
+The word positions come from `word-boxes.json`, built from the printed images by `tools/build_word_boxes.py` (needs Pillow). 97.6% of printed lines have exact word positions; the rest sweep evenly across the line.
+
 ## Show V3 with the supplied recording
 
 1. Double-click [Launch V3.cmd](Launch%20V3.cmd). The first doha replay opens in your browser. Keep the server console open. If an older version is running, the launcher chooses another local address and prints it in the console. Double-clicking again reopens the same V3.2 session.

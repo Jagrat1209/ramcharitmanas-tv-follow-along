@@ -680,6 +680,8 @@ class AlignmentStream:
         self.previous = None
         self.progress = None
         self.progress_at = None
+        self.reading_progress = None
+        self.reading_at = None
         self.ending = False
         self.armed_at = None
         self.approach = []
@@ -746,6 +748,26 @@ class AlignmentStream:
             if self.approach and self.progress < self.approach[-1][1] - 4:
                 self.approach.clear()
             self.approach = (self.approach + [(now, self.progress)])[-6:]
+
+    def locate(self, matcher, index, evidence, now):
+        """Where in a दोहा the recent sound fits, for the TV highlight only.
+
+        Uses the same test as track() but never touches the state that Auto
+        and Suggest decide with.
+        """
+        target = consonants("".join(matcher.verses[index]))
+        if len(evidence) < 4 or not target:
+            return
+        row = alignment_endpoints(evidence, target)
+        best = max(row)
+        pos = row.index(best)
+        rival = max((v for j, v in enumerate(row) if abs(j - pos) > 2), default=0)
+        if best < 3.25 or best - rival < 1.0:
+            return
+        if any(alignment_score(evidence, consonants("".join(matcher.verses[j]))) > best - .65
+               for j in matcher.nearby(index) if j != index):
+            return
+        self.reading_progress, self.reading_at = pos / len(target), now
 
     def approaching_end(self, matcher, index, now):
         """Look for a progressing phrase, never predict through a possible refrain."""
@@ -911,6 +933,8 @@ class AlignmentStream:
             if self.ending:
                 self.armed_at = window.end
                 self.progress_at, self.progress = window.end, 100
+        elif matcher.steps[passage_id]["form"] == "दोहा":
+            self.locate(matcher, index, history[2], window.end)
         if self.model.prediction in EVENT_MODES and direct and direct.score<4.8:
             # Include chants throughout the book, even between two chaupais.
             chant = max(alignment_score(decoded[2],consonants(s)) for s in SUNG_HOLDS)

@@ -17,6 +17,7 @@ from audio_sync import HOP_SECONDS, MAX_RESULT_AGE, WINDOW_SECONDS
 from rehearsal_player import PracticeInput
 from mic_bank import MicBank
 from reply_cue import ReplyTracker
+from reading_track import ReadingPace
 
 
 def sounddevice():
@@ -170,6 +171,9 @@ class LiveSuggest:
         self.profile = None
         self.timed_fallback = True
         self.models = []
+        # Progress and pace through the current passage, for the TV highlight.
+        self.reading = ReadingPace()
+        self.on_change = None  # Recital wakes waiting TV pages through this.
         self.reset(current_id)
         self.status = "manual"
         self.detail = ""
@@ -184,6 +188,7 @@ class LiveSuggest:
     # reset(), snapshot(), start() and stop() are called under the recital lock.
     def reset(self, passage_id):
         self.passage_id = passage_id
+        self.reading.move_to(passage_id)
         self.revision += 1
         self.since = time.monotonic()
         self.proposal = None
@@ -350,6 +355,7 @@ class LiveSuggest:
                 self.turn_due = None
                 self.status = "slow"
                 self.proposal = None
+                self.note_reading(None, None)
                 return
             if status == "refrain" and self.status != status:
                 write_event(log, event="refrain_hold", session=session, at_s=now - origin,
@@ -358,6 +364,7 @@ class LiveSuggest:
                 write_event(log, event="input_gap", session=session, at_s=now - origin,
                             passage_id=self.passage_id, revision=revision)
             self.status = status
+            self.note_reading(status, tracking)
             if status in ("interrupted","refrain"):
                 self.last_heard = self.last_estimate = None
             if status in ("listening","quiet") and getattr(tracking,"model",None) is self.recognizer:
@@ -417,6 +424,24 @@ class LiveSuggest:
             self.last_estimate = now if estimated else None
             if not estimated:
                 self.last_heard = now
+
+    def note_reading(self, status, tracking):
+        """Pass located progress, or a pause, to the TV highlight. Caller holds the lock."""
+        before = self.reading.revision
+        fraction = located = None
+        if tracking is not None:
+            if getattr(tracking, "progress", None) is not None and tracking.progress_at is not None:
+                fraction, located = tracking.progress / 100, tracking.progress_at   # चौपाई
+            elif getattr(tracking, "reading_at", None) is not None:
+                fraction, located = tracking.reading_progress, tracking.reading_at  # दोहा
+        if status == "listening" and located is not None:
+            self.reading.hear(fraction, located)
+        elif status == "listening":
+            self.reading.resume()
+        elif status in ("quiet", "refrain", "interrupted", "slow", None):
+            self.reading.pause()
+        if self.reading.revision != before and self.on_change:
+            self.on_change()
 
     def run(self, device, canceled, practice_start=None, take=None):
         origin = time.monotonic()

@@ -84,8 +84,34 @@ function applyState(incoming) {
     renderReadings(state);
   }
   if (state.suggest) suggest?.render(state.suggest);
+  const highlight = $("tv-highlight");
+  if (highlight && typeof state.highlight === "boolean" && !highlightPending) {
+    highlight.checked = state.highlight;
+    highlight.disabled = false;
+  }
   controls();
 }
+
+let highlightPending = false;
+$("tv-highlight")?.addEventListener("change", async event => {
+  const box = event.target;
+  highlightPending = true;
+  box.disabled = true;
+  try {
+    applyState(await api("/api/suggest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(phoneKey ? { "X-Paath-Control-Key": phoneKey } : {}) },
+      body: JSON.stringify({ action: "highlight", enabled: box.checked }),
+    }));
+  } catch (failure) {
+    box.checked = !box.checked;
+    commandError = failure.message;
+  } finally {
+    highlightPending = false;
+    box.disabled = false;
+    controls();
+  }
+});
 
 function showDestination() {
   const chosen = entries.find(entry => entry.current.step_id === passage.value);

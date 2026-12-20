@@ -30,6 +30,7 @@ from live_suggest import LiveSuggest, input_devices
 from mic_bank import selected_devices
 from phone_access import PHONE_PORT, PhoneAccess, PhoneError, make_qr_svg
 from windows_host import allow_sleep, disable_quick_edit, keep_awake
+from reading_track import build_track, load_boxes
 
 
 ROOT = Path(__file__).resolve().parent
@@ -73,6 +74,8 @@ class Recital:
         self.lock = threading.Lock()
         self.changed = threading.Condition(self.lock)
         self.sequence = 0
+        self.view_revision = 0  # bumps when a TV setting changes
+        self.highlight = True   # live word highlight on the TV while listening
         self.last_tv_seen = None
         self.last_auto_from = None
         self.recovery_note = None
@@ -135,6 +138,9 @@ class Recital:
         self.suggest.models = [key for key,engine in self.engines.items()
                                if isinstance(engine,LocalWhisper) and engine.installed()]
         self.suggest.advance = self.auto_advance
+        self.suggest.on_change = self.changed.notify_all
+        self.word_boxes = load_boxes(ROOT / "word-boxes.json")
+        self.tracks = {}
         self.lab = Rehearsals(self.state_file.parent / "rehearsal" / "takes", matcher, self.version) if rehearsal else None
 
     @staticmethod
@@ -186,11 +192,31 @@ class Recital:
             if temporary:
                 temporary.unlink(missing_ok=True)
 
+    def cursor(self):
+        return (f"{self.suggest.instance}-{self.sequence}-{self.view_revision}"
+                f"-{self.suggest.reading.revision}")
+
+    def reading_view(self):
+        """Live progress through the current passage for the TV, or None."""
+        live, step = self.suggest, self.steps[self.index]
+        if (not self.highlight or not live.active or live.is_input_test
+                or live.reading.passage_id != step["id"]):
+            return None
+        if step["id"] not in self.tracks:
+            self.tracks[step["id"]] = build_track(step, self.word_boxes.get(step["id"]))
+        track = self.tracks[step["id"]]
+        if not track:
+            return None
+        return {"step_id": step["id"], "track": track, **live.reading.snapshot()}
+
     def snapshot(self, operator=False):
         steps, i = self.steps, self.index
         return {
             "version": self.version,
-            "cursor": f"{self.suggest.instance}-{self.sequence}",
+            "cursor": self.cursor(),
+            "highlight": self.highlight,
+            "reading": self.reading_view(),
+            "book_progress": round(i / max(1, len(steps) - 1), 4),
             "coverage": self.coverage,
             "earlier": steps[i - 2] if i > 1 else None,
             "previous": steps[i - 1] if i > 0 else None,
@@ -214,8 +240,7 @@ class Recital:
                 if after:
                     # Release the recital lock between moves. The bounded heartbeat
                     # keeps disconnect detection and restart recovery independent.
-                    self.changed.wait_for(
-                        lambda: after != f"{self.suggest.instance}-{self.sequence}", timeout=1.0)
+                    self.changed.wait_for(lambda: after != self.cursor(), timeout=1.0)
             return self.snapshot(operator)
 
     def page_entries(self, page):
@@ -324,13 +349,19 @@ class Recital:
         with self.lock:
             live = self.suggest
             if phone and (action not in ("start","auto","test-input","stop","refresh-inputs",
-                                         "mode","switch","accept","choose","fallback") or command.get("engine")=="recording"
+                                         "mode","switch","accept","choose","fallback","highlight") or command.get("engine")=="recording"
                           or (live.is_practice and action!="stop")):
                 raise ValueError("Use the laptop for recordings.")
             if (command.get("action") != "stop" and self.lab and
                     self.lab.status()["status"] in ("running", "stopping")):
                 raise ValueError("Finish or cancel the recording test before starting Suggest.")
-            if action == "fallback":
+            if action == "highlight":
+                if type(command.get("enabled")) is not bool:
+                    raise ValueError("Choose on or off for the TV highlight.")
+                self.highlight = command["enabled"]
+                self.view_revision += 1
+                self.changed.notify_all()
+            elif action == "fallback":
                 enabled = command.get("enabled")
                 if (command.get("instance")!=live.instance or type(command.get("revision")) is not int
                         or command["revision"]!=live.revision):
